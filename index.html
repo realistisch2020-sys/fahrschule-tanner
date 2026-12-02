@@ -312,7 +312,7 @@ dialog p{margin-bottom:14px;font-size:16px}
 
 @media(min-width:900px){
   .intro .two{grid-template-columns:1fr 1fr;gap:60px}
-  .stats{grid-template-columns:repeat(3,1fr);gap:22px}.stat b{font-size:clamp(40px,4vw,56px)}
+  .stats{grid-template-columns:repeat(2,1fr);gap:22px}.stat b{font-size:clamp(40px,4vw,56px)}
   .adv ul{grid-template-columns:repeat(3,1fr);gap:40px}
   .adv{grid-template-columns:34px 1fr}
   .peter{grid-template-columns:340px 1fr;gap:80px;align-items:center}
@@ -424,10 +424,11 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:
 .stat.hot::after{content:"AKTION";position:absolute;top:-13px;right:18px;font-family:var(--head);font-size:12px;letter-spacing:.18em;background:#0a0d10;color:#ebb890;padding:5px 12px;border-radius:99px}
 .stat.hot{position:relative}
 .stat b{display:flex;flex-wrap:nowrap;align-items:baseline;column-gap:12px;white-space:nowrap}@media(max-width:480px){.stat b{font-size:clamp(34px,10.5vw,44px)}.stat{padding:30px 22px}}
-.stat b .was{font-family:var(--body,inherit);font-size:14px;font-weight:600;letter-spacing:0;opacity:.9;white-space:nowrap;-webkit-text-fill-color:currentColor}
-.stat b .was s{text-decoration-thickness:2px}
-.stat:not(.hot) b .was{color:#ebb890}
+.stat b .was{font-family:var(--body,inherit);font-size:16px;font-weight:500;letter-spacing:0;opacity:1;white-space:nowrap;-webkit-text-fill-color:currentColor}
+.stat b .was s{text-decoration-thickness:1px;text-decoration-color:rgba(26,15,7,.5)}
+.stat:not(.hot) b .was{color:#ebb890}.stat:not(.hot) b .was s{text-decoration-color:rgba(235,184,144,.55)}
 .stat.hot b .was{color:#2a170a}
+.stat .five{font-family:var(--head);font-weight:700;font-size:1.15em;color:#1a0f07;-webkit-text-stroke:.6px #1a0f07}
 </style>
 </head>
 <body>
@@ -503,9 +504,8 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:
     <div class="stats">
       <div class="stat fade"><svg class="sico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ebb890" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10" stroke-linecap="round"/></svg><b>CHF 100</b><span>einmalig für die Versicherung. Du bezahlst sie nur beim ersten Mal, vor der ersten Fahrstunde oder dem ersten Abo. Bei weiteren Buchungen entfällt sie.</span></div>
       <div class="stat fade"><b>CHF 87</b><span>pro Einzelfahrlektion (45 Minuten) in der Ostschweiz</span></div>
-      <div class="stat hot fade"><b>CHF 345<small class="was">statt <s>CHF 435</s></small></b><span>Aktion: die ersten 5 Fahrlektionen</span></div>
+      <div class="stat hot fade"><b>CHF 345<small class="was">statt <s>CHF 435</s></small></b><span>Aktion: <strong class="five">die ersten 5 Fahrlektionen</strong></span></div>
       <div class="stat fade"><b>CHF 800<small class="was">statt <s>CHF 870</s></small></b><span>10er-Abo: 10 Fahrlektionen à CHF 80</span></div>
-      <div class="stat fade"><b>CHF 129</b><span>für den ganzen VKU, <span data-vku="long">21. + 22. Dezember 2026</span></span></div>
     </div>
   </div>
 </section>
