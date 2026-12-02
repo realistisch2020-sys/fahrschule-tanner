@@ -530,7 +530,7 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:
   <div class="in">
     <h2 class="fade">Dein Weg<br>zum Fahrausweis</h2>
     <p class="lead fade">Das brauchst du für den Auto-Fahrausweis (Kategorie B) im Kanton St. Gallen, in der richtigen Reihenfolge. Peter begleitet dich dabei.</p>
-    <div class="alert fade"><span class="dot"></span><div><b>Neu ab 1. Januar 2027</b><p>Der VKU ist dann Pflicht, bevor du dich zur Theorieprüfung anmelden darfst, und seine Inhalte werden prüfungsrelevant. Die Theorieprüfung hat neu 55 statt 50 Fragen. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung/neuerungen-fahrausbildung-2027.html" target="_blank" rel="noopener">Alle Details beim Strassenverkehrsamt</a></p></div></div>
+    <div class="alert fade"><span class="dot"></span><div><b>Neu ab 1. Januar 2027</b><p>Bei Peter besteht der VKU dann aus 4 Kurstagen à 2 Stunden. Er ist Pflicht, bevor du dich zur Theorieprüfung anmelden darfst, und seine Inhalte werden prüfungsrelevant. Die Theorieprüfung hat neu 55 statt 50 Fragen. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung/neuerungen-fahrausbildung-2027.html" target="_blank" rel="noopener">Alle Details beim Strassenverkehrsamt</a></p></div></div>
     <div class="steps7">
       <div class="st fade"><div class="n">01</div><h3>Nothelferkurs</h3><p>Für den ersten Lernfahrausweis brauchst du eine Bescheinigung. Der Nothelferausweis gilt nach dem Kurs sechs Jahre.</p><a class="link" href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/nothelferkurs.html" target="_blank" rel="noopener">Infos zum Nothelferkurs <svg class="arr"><use href="#arrow"/></svg></a></div>
       <div class="st fade"><div class="n">02</div><h3>Sehtest</h3><p>Bei einer anerkannten Optikerin, einem Optiker oder bei der Augenärztin. Das Ergebnis wird direkt auf dem Gesuch eingetragen und gilt zwei Jahre.</p><a class="link" href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/lernfahrausweis.html" target="_blank" rel="noopener">Infos zum Gesuch <svg class="arr"><use href="#arrow"/></svg></a></div>
@@ -928,10 +928,10 @@ function f(t){var a=P(t.start),b=P(t.end),same=t.start===t.end;
  short:same?a.getDate()+'.'+(a.getMonth()+1)+'.':a.getDate()+'. + '+b.getDate()+'.'+(b.getMonth()+1)+'.',
  num:same?a.getDate()+'.'+(a.getMonth()+1)+'.'+a.getFullYear():a.getDate()+'. + '+b.getDate()+'.'+(b.getMonth()+1)+'.'+b.getFullYear(),
  days:same?D[a.getDay()]:D[a.getDay()]+' und '+D[b.getDay()]}}
-var fb={long:'Termine auf Anfrage',short:'auf Anfrage',num:'auf Anfrage',days:'nach Absprache'};
+var fb={long:'ab Januar 2027, Termine auf Anfrage',short:'ab Januar 2027',num:'ab Januar 2027, auf Anfrage',days:'nach Absprache'};
 var n=up.length?f(up[0]):fb;
 document.querySelectorAll('[data-vku]').forEach(function(e){e.textContent=n[e.getAttribute('data-vku')]});
-var st=document.getElementById('vkuSticker');if(st&&!up.length)st.hidden=true;
+var st=document.getElementById('vkuSticker');
 if(up.length>1){document.getElementById('vkuMoreList').textContent=up.slice(1,4).map(function(t){return f(t).num}).join(' · ');document.getElementById('vkuMore').hidden=false}
 }catch(e){}})();
 </script>
