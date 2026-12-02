@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fahrschule Tanner Uzwil – Fahrstunden, VKU und Motorradgrundkurs</title>
+<meta name="theme-color" content="#0a0d10">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Fahrschule Tanner Uzwil – Dein Ausweis, dein Tempo">
+<meta property="og:description" content="Fahrstunden, VKU und Motorradgrundkurs bei Peter Tanner in Uzwil und Umgebung.">
+<meta name="description" content="Fahrschule Tanner in Uzwil: Fahrstunden, VKU und Motorradgrundkurse bei Peter Tanner. Locker, klar und mit Spass.">
+<style>
+@font-face{font-family:'Outfit';font-weight:300;font-style:normal;font-display:swap;src:url(fonts/outfit-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Mulish';font-weight:300;font-style:normal;font-display:swap;src:url(fonts/mulish-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Mulish';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Mulish';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/mulish-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Mulish';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/mulish-latin-600-normal.woff2) format('woff2')}
+:root{
+  --sand:#f6f3ef; --white:#fbfaf8; --ink:#14110f; --char:#0a0d10; --char2:#121518;
+  --gold:#d49970; --gold-d:#8f5a33; --gold-l:#ebb890;
+  --head:'Outfit',Arial,Helvetica,sans-serif;
+  --body:'Mulish',Arial,Helvetica,sans-serif;
+  --pad:clamp(22px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--sand);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:.98;letter-spacing:-.02em}
+h1{font-size:clamp(46px,min(11.5vw,12vh),118px)}
+h2{font-size:clamp(38px,7vw,88px)}
+h3{font-size:clamp(22px,3.2vw,30px);line-height:1.1;letter-spacing:-.01em}
+p{max-width:34em}
+.in{max-width:1180px;margin:0 auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);pointer-events:none}
+header>*{pointer-events:auto}
+.logo img{height:38px;width:auto;display:block;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
+.hnav{display:flex;align-items:center;gap:14px}
+.hwa{font-family:var(--head);font-size:15px;background:#25D366;color:#0a0d10;padding:10px 16px;border-radius:7px;font-weight:500}
+.burger{width:44px;height:36px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:9px;mix-blend-mode:difference}
+.burger i{display:block;height:1.5px;background:#fff;width:100%}
+
+/* Menü */
+.menu{position:fixed;inset:0;z-index:1000;background:var(--sand);color:var(--ink);transform:translateX(100%);transition:transform .5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;justify-content:space-between;padding:26px var(--pad) 40px;overflow:auto}
+.menu.open{transform:none}
+.menu .close{align-self:flex-end;background:none;border:0;font-size:46px;font-weight:200;line-height:1;cursor:pointer;font-family:var(--head)}
+.menu nav a{display:flex;align-items:center;gap:14px;font-family:var(--head);font-size:26px;padding:10px 0}
+.menu .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--head);font-size:17px;margin-top:30px}
+
+/* Buttons */
+.arr{display:inline-block;width:18px;height:18px;flex:none;color:var(--gold-d)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:34px;font-family:var(--head);font-size:20px;border:1.5px solid currentColor;border-radius:7px;padding:14px 20px;transition:.25s;background:transparent;cursor:pointer;color:inherit}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.wa{background:#25D366;border-color:#25D366;color:#0a0d10}
+.btn.wa:hover{background:#1fb85a;border-color:#1fb85a;color:#0a0d10}
+.dark .btn:hover{background:var(--gold-l);border-color:var(--gold-l);color:#0a0d10}
+.dark .arr{color:var(--gold-l)}
+.link{display:inline-flex;gap:10px;align-items:center;font-family:var(--head);font-size:18px}
+.linkrow{display:flex;gap:14px 28px;flex-wrap:wrap;margin-top:34px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+h2::before{content:"";display:block;width:58px;height:1.5px;background:var(--gold);margin-bottom:30px}
+
+/* Panels */
+.panel{position:sticky;top:0;min-height:100svh;border-radius:28px 28px 0 0;overflow:clip;will-change:transform}
+.panel:first-child{border-radius:0}
+.panel::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;border-radius:inherit;z-index:30}
+.light{background:var(--sand)}
+.white{background:var(--white)}
+.dark{background:var(--char);color:#fff}
+.dark2{background:var(--char2);color:#fff}
+.sec{padding:100px var(--pad)}
+.fade{opacity:0;transform:translateY(46px);filter:blur(5px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
+.fade.on{opacity:1;transform:none;filter:none}
+
+/* Hero */
+.hero{display:grid;grid-template-rows:58svh 1fr;min-height:100svh}
+.hero .pic{background:#0a0d10 url(img/logo-v2.png) center/min(84%,760px) no-repeat;animation:unblur 1.6s ease both}
+@keyframes unblur{from{filter:blur(18px);transform:scale(1.06)}to{filter:none;transform:none}}
+.hero .txt{padding:34px var(--pad) 40px;background:var(--sand)}
+.hero h1{margin-bottom:28px}
+@media(prefers-reduced-motion:reduce){.hero .pic{animation:none}.fade{transition:none;opacity:1;transform:none;filter:none}}
+
+/* Intro */
+.intro h2{margin-bottom:30px}
+.intro .lead{font-size:20px;margin-bottom:30px}
+.intro .two{margin-top:70px;display:grid;gap:30px}
+.intro .two p{margin-left:auto}
+
+/* Zahlen */
+.stats{display:grid;gap:22px;margin-top:60px}
+.stat{border:1.5px solid rgba(235,184,144,.7);border-radius:8px;padding:34px 30px}
+.stat b{display:block;font-family:var(--head);font-weight:300;font-size:clamp(46px,7vw,72px);line-height:1;margin-bottom:12px;color:var(--gold-l)}
+.stat span{font-size:17px}
+.stat .sico{display:block;margin-bottom:14px}
+.statement h2{font-weight:300;max-width:12em;margin-bottom:20px}
+.statement .lead{font-size:20px;max-width:30em;opacity:.9}
+
+/* Angebote */
+.adv{display:grid;grid-template-columns:34px 1fr;gap:20px}
+.vlabel{writing-mode:vertical-rl;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-left:1.5px solid var(--gold);padding-left:14px;align-self:start;min-height:360px;font-family:var(--head);color:var(--gold-d)}
+.adv ul{list-style:none;display:grid;gap:52px}
+.adv li h3{margin-bottom:12px}
+.adv li p{font-size:16px;opacity:.85;margin-bottom:14px}
+.adv li .p{font-family:var(--head);font-size:34px;margin-bottom:10px;color:var(--gold-d)}
+.adv li .p small{font-size:15px;color:var(--ink);opacity:.7}
+
+/* Peter */
+.peter{display:grid;gap:44px}
+.peter .photo{width:min(100%,320px);aspect-ratio:3/4;background:url(img/peter-neu.jpg) 50% 8%/cover;border-radius:6px;justify-self:center}
+.peter h2{margin-bottom:10px}
+.peter .sub{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:36px;color:var(--gold-l)}
+.peter p.t{font-size:19px;opacity:.92;margin-bottom:36px}
+.cards{display:grid;gap:18px}
+.card{border:1.5px solid rgba(235,184,144,.7);border-radius:8px;padding:26px 24px 30px}
+.card b{display:block;font-size:13px;color:var(--gold-l);margin-bottom:8px;font-weight:600}
+.card h3{font-weight:400;margin-bottom:8px}
+.card p{font-size:16px;opacity:.9}
+
+/* Kalender */
+.cal h2{margin-bottom:18px}
+.cal .lead{font-size:19px;margin-bottom:40px}
+.months{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-bottom:26px}
+.month{background:var(--char);color:#fff;border-radius:10px;padding:24px}
+.month h3{margin-bottom:14px;font-weight:400}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dow{font-size:12px;color:#a7a49e;margin-bottom:6px}
+.day{height:38px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#8a8780}
+button.day{cursor:pointer;width:100%;border-radius:6px;font-family:var(--head);font-size:16px;border:1.5px solid var(--gold);background:transparent;color:var(--gold-l)}
+button.day:hover{background:rgba(212,153,112,.25)}
+button.day[aria-pressed="true"]{background:var(--gold);color:#0a0d10}
+.sel{background:var(--char);color:#fff;border-radius:10px;padding:clamp(24px,4vw,40px);display:grid;gap:24px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.sel .lbl{color:#a7a49e;font-size:14px}
+.sel .tt{font-family:var(--head);font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:6px 0}
+.sel .col{display:flex;flex-direction:column;gap:12px}
+.pay{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 24px 10px 12px;border-radius:7px;font-family:var(--head);font-size:19px;background:#3a3d42;color:#a7a49e;pointer-events:none}
+.pay.on{background:var(--gold);color:#0a0d10;pointer-events:auto}
+.pay img{width:36px;height:36px;border-radius:8px}
+.note{font-size:13px;color:#a7a49e}
+
+/* Zeilen (Schritte, Preise, VKU-Fakten) */
+.rows h2{margin-bottom:46px}
+.rowitem{display:grid;grid-template-columns:54px 1fr auto;border-top:1.5px solid var(--gold);padding:26px 0 28px;font-family:var(--head);font-size:clamp(22px,3vw,32px);line-height:1.1;align-items:baseline;gap:6px 10px}
+.rowitem span{font-size:15px;font-family:var(--body);color:var(--gold-d)}
+.rowitem small{display:block;font-size:15px;font-family:var(--body);opacity:.7;margin-top:6px}
+.rowitem b{font-weight:400;color:var(--gold-d)}
+.dark .rowitem b,.dark2 .rowitem b,.dark .rowitem span,.dark2 .rowitem span{color:var(--gold-l)}
+.rows .btn{margin-top:44px}
+.rows .after{margin-top:26px;font-size:17px;opacity:.85}
+
+/* Aktionskarten */
+.deals{display:grid;gap:20px;margin-bottom:56px}
+.deal{border:1.5px solid var(--gold-d);border-radius:12px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.deal h3{font-size:clamp(20px,2.6vw,26px);text-transform:uppercase;letter-spacing:.03em;font-weight:500}
+.deal .old{font-family:var(--head);font-size:20px;text-decoration:line-through;opacity:.55;margin-top:14px}
+.deal .big{font-family:var(--head);font-weight:500;font-size:clamp(46px,9vw,76px);line-height:1;letter-spacing:-.02em}
+.deal .per{font-size:17px;margin-top:6px}
+.deal .save{font-family:var(--head);font-size:16px;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:99px;padding:6px 14px;margin:14px 0 22px}
+.deal.hot{background:var(--gold);border-color:var(--gold);color:#0a0d10;box-shadow:0 18px 50px -20px rgba(143,90,51,.7)}
+.deal.hot .tag{background:#0a0d10;color:var(--gold-l);font-family:var(--head);font-size:14px;letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;border-radius:99px;margin-bottom:10px}
+.deal.hot .arr{color:#0a0d10}
+.deal.hot .btn{background:#0a0d10;border-color:#0a0d10;color:var(--gold-l)}
+.deal.hot .btn:hover{background:#fff;border-color:#fff;color:#0a0d10}
+@media(min-width:900px){.deals{grid-template-columns:1fr 1.2fr 1fr;align-items:stretch}.deal .big{font-size:clamp(34px,3.6vw,50px);white-space:nowrap}.deal h3{font-size:clamp(17px,1.9vw,22px)}}
+
+/* Weg zum Fahrausweis */
+.way h2{margin-bottom:18px}
+.way .lead{font-size:19px;margin-bottom:46px;opacity:.9;max-width:36em}
+.alert{display:flex;gap:16px;align-items:flex-start;background:var(--gold);color:#0a0d10;border-radius:20px;padding:22px 24px;margin-bottom:34px;max-width:880px}
+.alert b{font-family:var(--head);font-weight:500;font-size:20px;display:block;margin-bottom:4px}
+.alert p{font-size:16px;max-width:none}
+.alert a{text-decoration:underline;text-underline-offset:3px}
+.alert .dot{flex:none;width:12px;height:12px;border-radius:50%;background:#0a0d10;margin-top:9px}
+.steps7{display:grid;gap:16px;counter-reset:s}
+.st{position:relative;border:1.5px solid rgba(235,184,144,.45);border-radius:20px;padding:26px 26px 28px;display:flex;flex-direction:column;gap:8px;transition:transform .35s,border-color .35s,background .35s}
+.st:hover{transform:translateY(-4px);border-color:var(--gold-l);background:rgba(235,184,144,.06)}
+.st .n{font-family:var(--head);font-weight:300;font-size:54px;line-height:1;color:var(--gold-l)}
+.st h3{font-weight:400}
+.st p{font-size:16px;opacity:.88}
+.st .link{margin-top:auto;padding-top:10px;font-size:16px;color:var(--gold-l)}
+.st .link .arr{color:var(--gold-l)}
+.srcnote{margin-top:34px;font-size:14px;opacity:.7;max-width:46em}
+.amt{margin-top:46px;display:flex;flex-wrap:wrap;gap:12px}
+.amt a{display:inline-flex;gap:10px;align-items:center;border:1.5px solid rgba(235,184,144,.6);border-radius:99px;padding:10px 18px;font-family:var(--head);font-size:16px;transition:.25s}
+.amt a:hover{background:var(--gold-l);color:#0a0d10;border-color:var(--gold-l)}
+.amt a:hover .arr{color:#0a0d10}
+@media(min-width:760px){.steps7{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.steps7{grid-template-columns:repeat(3,1fr)}}
+
+/* FAQ */
+.faq h2{margin-bottom:40px}
+.faq details{border-top:1.5px solid var(--gold);padding:4px 0}
+.faq details:last-of-type{border-bottom:1.5px solid var(--gold)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;font-family:var(--head);font-size:clamp(20px,2.6vw,26px);padding:22px 0;line-height:1.2}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:34px;font-weight:200;color:var(--gold-d);transition:transform .3s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 26px;font-size:17px;opacity:.88;max-width:44em}
+.faq details p a{text-decoration:underline;text-underline-offset:3px;color:var(--gold-d)}
+
+/* Modern-Politur */
+.panel{border-radius:36px 36px 0 0}
+.btn{border-radius:14px;transition:.3s}
+.btn .arr{transition:transform .3s}
+.btn:hover .arr{transform:translate(3px,-3px)}
+.adv li{border:1.5px solid rgba(143,90,51,.35);border-radius:22px;padding:28px 26px 30px;background:rgba(255,255,255,.55);transition:transform .35s,box-shadow .35s}
+.adv li:hover{transform:translateY(-5px);box-shadow:0 22px 50px -26px rgba(20,17,15,.45)}
+.stat,.card{border-radius:20px}
+.month,.sel{border-radius:20px}
+.hero .pic{position:relative}
+.marq{position:absolute;left:0;right:0;bottom:0;overflow:hidden;border-top:1px solid rgba(235,184,144,.3);background:rgba(10,13,16,.75);backdrop-filter:blur(6px)}
+.marq div{display:flex;gap:44px;white-space:nowrap;width:max-content;padding:13px 0;font-family:var(--head);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}}
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;align-items:center;gap:10px;background:#25D366;color:#0a0d10;font-family:var(--head);font-weight:500;font-size:17px;padding:14px 20px;border-radius:99px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.fab svg{width:20px;height:20px}
+@media(max-width:560px){.fab{display:flex}}
+
+/* Motorrad Ausrüstung */
+.bring{margin-top:26px;border:1.5px solid var(--gold-d);border-radius:20px;padding:clamp(24px,4vw,36px)}
+.bring h3{margin-bottom:8px}
+.bring p{font-size:16px;opacity:.85;margin-bottom:18px}
+.bring ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.bring li{border:1.5px solid rgba(143,90,51,.5);border-radius:99px;padding:8px 16px;font-size:15px}
+dialog{max-height:86svh;overflow:auto}
+dialog h3{font-size:20px;margin:20px 0 6px;letter-spacing:0}
+dialog ul{margin:0 0 14px 20px;font-size:16px}
+
+/* Bewertungen */
+.rev h2{margin-bottom:46px}
+.revgrid{display:grid;gap:22px}
+.score,.praise{border:1.5px solid rgba(235,184,144,.45);border-radius:24px;padding:clamp(26px,4vw,44px);background:linear-gradient(160deg,rgba(235,184,144,.12),rgba(235,184,144,.02))}
+.stars{display:flex;gap:6px;margin-bottom:12px}
+.stars svg{width:30px;height:30px;fill:#ebb890}
+.score .num{font-family:var(--head);font-weight:500;font-size:clamp(80px,14vw,140px);line-height:.95;letter-spacing:-.04em;background:linear-gradient(135deg,#ebb890,#d49970);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score .num small{font-size:.28em;letter-spacing:0;font-weight:400;color:#fff;-webkit-text-fill-color:#fff}
+.score p{margin:14px 0 26px;font-size:17px;opacity:.9}
+.praise h3{margin-bottom:20px}
+.praise ul{list-style:none;display:grid;gap:12px}
+.praise li{border:1.5px solid rgba(235,184,144,.45);border-radius:99px;padding:12px 20px;font-size:17px}
+.praise .srcnote{margin-top:24px}
+@media(min-width:900px){.revgrid{grid-template-columns:1fr 1fr}}
+
+/* Absagebedingungen */
+.terms{margin-top:40px;max-width:880px}
+.terms h3{margin-bottom:16px}
+.tg{display:grid;gap:14px}
+.t{border:1.5px solid var(--gold-d);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:4px}
+.t b{font-family:var(--head);font-weight:400;font-size:34px;line-height:1.1;color:var(--gold-d)}
+.t span{font-size:16px}
+@media(min-width:760px){.tg{grid-template-columns:repeat(3,1fr)}}
+.copy .addr{font-size:9.5px;opacity:.75;letter-spacing:.1em}
+
+/* Cookie-Hinweis */
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;max-width:520px;background:#0a0d10;color:#fff;border:1px solid rgba(235,184,144,.4);border-radius:18px;padding:18px 20px;display:none;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 50px -18px rgba(0,0,0,.6)}
+.ck.show{display:flex}
+.ck p{font-size:14px;line-height:1.5;flex:1 1 220px;max-width:none}
+.ck a{text-decoration:underline;text-underline-offset:3px;color:var(--gold-l)}
+.ck button{background:var(--gold);border:0;color:#0a0d10;font-family:var(--head);font-size:16px;padding:10px 18px;border-radius:12px;cursor:pointer}
+
+/* Auto-Zitat */
+.drive{display:grid;gap:40px;align-items:center}
+.drive blockquote{font-family:var(--head);font-size:clamp(34px,6vw,70px);line-height:1.04;font-weight:300;letter-spacing:-.015em;max-width:12em}
+.drive cite{display:block;font-style:normal;font-size:14px;letter-spacing:.08em;margin-top:22px;text-transform:uppercase;color:var(--gold-l)}
+.drive .car{border:1.5px solid rgba(235,184,144,.7);border-radius:8px;padding:14px;max-width:520px;justify-self:start}
+.drive .car img{width:100%;height:auto;border-radius:4px}
+.drive .car span{display:block;margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--gold-l)}
+
+/* Formular */
+.form{display:grid;gap:6px;max-width:620px;margin-top:10px}
+.form .fl{font-family:var(--head);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-d);margin:18px 0 8px}
+.form label{display:block;font-family:var(--head);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-d);margin-top:14px}
+.form input,.form textarea{width:100%;border:0;border-bottom:1.5px solid var(--gold-d);background:transparent;font:inherit;font-size:18px;padding:12px 4px 10px;border-radius:0;outline:none;color:var(--ink)}
+.form input:focus,.form textarea:focus{background:rgba(0,0,0,.03)}
+.form .f2{display:grid;gap:0 20px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills button{cursor:pointer;min-height:44px;padding:10px 18px;border-radius:7px;font-size:16px;font-family:var(--head);border:1.5px solid var(--gold-d);background:transparent;color:var(--ink)}
+.pills button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.form .err{color:#a33;font-size:15px;min-height:22px;margin-top:10px}
+.form .btn{margin-top:14px;justify-self:start}
+.hint{margin-top:26px;font-size:15px;opacity:.75;max-width:30em}
+
+/* Kontakt */
+.ready{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.ready h2{margin-bottom:26px;font-size:clamp(44px,9vw,110px);font-weight:300}
+.ready p{font-size:20px;margin-bottom:34px}
+.ready .row{gap:18px}
+
+/* Footer */
+footer.panel{display:flex;flex-direction:column;justify-content:center;background:var(--sand)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-family:var(--head);font-size:20px;margin-bottom:70px}
+.fgrid a{display:flex;gap:10px;align-items:center}
+.fgrid a:hover{color:var(--gold-d)}
+.fgrid .r{justify-self:end;text-align:right}
+.flogo{text-align:center}
+.flogo img{height:clamp(56px,10vw,92px);width:auto;margin:0 auto;display:block}
+.copy{text-align:center;font-family:var(--head);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:44px;line-height:2.2}
+
+dialog{background:var(--sand);color:var(--ink);border:0;border-radius:12px;max-width:560px;padding:34px;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{font-size:34px;margin-bottom:16px}
+dialog h2::before{display:none}
+dialog p{margin-bottom:14px;font-size:16px}
+
+@media(min-width:900px){
+  .intro .two{grid-template-columns:1fr 1fr;gap:60px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .adv ul{grid-template-columns:repeat(3,1fr);gap:40px}
+  .adv{grid-template-columns:34px 1fr}
+  .peter{grid-template-columns:340px 1fr;gap:80px;align-items:center}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .drive{grid-template-columns:1.4fr 1fr;gap:70px}
+  .drive .car{justify-self:end}
+}
+@media(max-width:560px){.hwa{display:none}}
+
+/* ===== REDESIGN: dunkel, kupfer, jung ===== */
+body{background:var(--char);color:#fff}
+::selection{background:var(--gold);color:#0a0d10}
+.light,.white,footer.panel{--ink:#fff;--gold-d:#ebb890;color:#fff}
+.light{background:#0d1114}
+.white{background:#0a0d10}
+footer.panel{background:#0d1114}
+.sec{isolation:isolate}
+.sec::before{content:"";position:absolute;z-index:-1;width:min(70vw,640px);aspect-ratio:1;border-radius:50%;right:-18%;top:-8%;background:radial-gradient(circle,rgba(212,153,112,.22),transparent 65%);filter:blur(30px);pointer-events:none}
+.sec:nth-of-type(even)::before{right:auto;left:-20%;top:auto;bottom:-10%;background:radial-gradient(circle,rgba(235,184,144,.14),transparent 65%)}
+body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h2{font-size:clamp(42px,8.4vw,108px);font-weight:500;letter-spacing:-.035em;line-height:.95}
+h2::before{width:46px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+h3{font-weight:500}
+.o{background:linear-gradient(135deg,#ebb890,#d49970 55%,#b4743f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;padding-bottom:.08em}
+.btn.pri{background:linear-gradient(135deg,#ebb890,#d49970);border-color:transparent;color:#0a0d10;font-weight:500;box-shadow:0 14px 34px -14px rgba(212,153,112,.8)}
+.btn.pri:hover{filter:brightness(1.08);transform:translateY(-2px);color:#0a0d10}
+.btn.pri .arr{color:#0a0d10}
+.btn{border-radius:99px;padding:15px 24px}
+header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(rgba(10,13,16,.7),transparent)}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold-l));z-index:2000}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;background:radial-gradient(circle,rgba(212,153,112,.16),transparent 62%);transform:translate(-50%,-50%);display:none}
+@media(hover:hover) and (pointer:fine){.glow{display:block}}
+
+/* Hero */
+.hero{grid-template-rows:54svh 1fr;background:var(--char)}
+.hero .pic{background:radial-gradient(circle at 50% 55%,rgba(212,153,112,.28),transparent 58%),#0a0d10 url(img/logo-v2.png) center/min(84%,760px) no-repeat}
+.hero .txt{background:var(--char);color:#fff;padding-top:26px}
+.hero h1{font-size:clamp(50px,min(13vw,13vh),132px);font-weight:500;letter-spacing:-.04em;line-height:.92;margin-bottom:30px}
+.hero .link{color:#fff}
+.hero .arr{color:var(--gold-l)}
+.sticker{position:absolute;right:16px;top:76px;z-index:5;transform:rotate(7deg);background:linear-gradient(135deg,#ebb890,#d49970);color:#0a0d10;border-radius:18px;padding:12px 16px;font-family:var(--head);line-height:1.15;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);transition:transform .3s}
+.sticker:hover{transform:rotate(2deg) scale(1.05)}
+.sticker small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.sticker b{font-weight:500;font-size:20px}
+@keyframes wob{0%,100%{transform:rotate(7deg) scale(1)}50%{transform:rotate(-3deg) scale(1.07)}}
+.sticker{animation:wob 3.2s ease-in-out infinite}
+.sticker:hover{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sticker{animation:none}}
+@media(min-width:900px){.sticker{top:96px;right:7vw;padding:16px 22px}.sticker b{font-size:26px}}
+
+/* Karten */
+.stat{background:linear-gradient(160deg,rgba(235,184,144,.12),rgba(235,184,144,.02));border-color:rgba(235,184,144,.35)}
+.stat b{background:linear-gradient(135deg,#ebb890,#d49970);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:500}
+.adv li{background:rgba(255,255,255,.035);border-color:rgba(235,184,144,.28)}
+.adv li:hover{box-shadow:0 26px 60px -30px rgba(212,153,112,.55);border-color:rgba(235,184,144,.6)}
+.adv li p{opacity:.8}
+.adv li .p small{color:#fff}
+.st,.card,.t,.bring,.deal:not(.hot){background:rgba(255,255,255,.035)}
+.deal:not(.hot){border-color:rgba(235,184,144,.5)}
+.month,.sel{border:1px solid rgba(235,184,144,.3);background:#10151a}
+.rowitem{border-top-color:rgba(235,184,144,.55)}
+.deal.hot{background:linear-gradient(135deg,#ebb890,#d49970 60%,#b4743f)}
+.pills button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0a0d10}
+.pills button{border-color:rgba(235,184,144,.6);border-radius:99px}
+.form input:focus,.form textarea:focus{background:rgba(255,255,255,.05)}
+.form .err{color:#ff9c8a}
+.faq details,.faq details:last-of-type{border-color:rgba(235,184,144,.45)}
+.bring li{border-color:rgba(235,184,144,.45)}
+.vlabel{color:var(--gold-l)}
+.panel{border-radius:40px 40px 0 0}
+.drive blockquote{font-weight:400}
+
+#reservieren h2{margin-bottom:40px}
+/* Menü dunkel */
+.menu{background:#0a0d10;color:#fff}
+.menu .close{color:#fff}
+.menu nav a{font-size:clamp(28px,5vw,40px);font-weight:500;border-bottom:1px solid rgba(235,184,144,.18);transition:padding .3s,color .3s}
+.menu nav a:hover{padding-left:12px;color:var(--gold-l)}
+.menu .arr{color:var(--gold-l)}
+
+/* Metallic-Glanz und Schatten auf dem Logo */
+@keyframes glint{0%{background-position:-150% 0}60%,100%{background-position:250% 0}}
+@keyframes shade{0%{background-position:-150% 0,0 0}60%,100%{background-position:250% 0,0 0}}
+.hero .pic::before,.logo::after,.flogo::after,.hero .pic::after,.logo::before,.flogo::before{content:"";position:absolute;pointer-events:none}
+.hero .pic::before,.logo::after,.flogo::after{mix-blend-mode:screen;background:linear-gradient(105deg,transparent 40%,rgba(255,215,175,.45) 46%,rgba(255,255,255,.95) 50%,rgba(255,215,175,.45) 54%,transparent 60%) -150% 0/250% 100% no-repeat;animation:glint 6s ease-in-out infinite}
+.hero .pic::after,.logo::before,.flogo::before{mix-blend-mode:multiply;background:linear-gradient(105deg,transparent 22%,rgba(20,8,0,.8) 36%,rgba(20,8,0,.9) 41%,transparent 52%) -150% 0/250% 100% no-repeat,linear-gradient(180deg,rgba(255,235,215,0) 0%,rgba(255,255,255,0) 35%,rgba(90,40,10,.32) 100%) 0 0/100% 100% no-repeat;animation:shade 6s ease-in-out infinite}
+.hero .pic::before,.hero .pic::after{inset:0;-webkit-mask:url(img/logo-v2.png) center/min(84%,760px) no-repeat;mask:url(img/logo-v2.png) center/min(84%,760px) no-repeat;z-index:1}
+.logo,.flogo{position:relative;display:inline-block}
+.flogo{display:block}
+.logo::after,.logo::before{inset:0;-webkit-mask:url(img/logo-nav-v2.png) center/contain no-repeat;mask:url(img/logo-nav-v2.png) center/contain no-repeat}
+.flogo::after,.flogo::before{left:50%;top:0;height:100%;width:min(100%,420px);transform:translateX(-50%);-webkit-mask:url(img/logo-nav-v2.png) center/contain no-repeat;mask:url(img/logo-nav-v2.png) center/contain no-repeat}
+.logo img,.flogo img{filter:contrast(1.12) saturate(1.1)}
+@media(prefers-reduced-motion:reduce){.hero .pic::before,.hero .pic::after,.logo::before,.logo::after,.flogo::before,.flogo::after{animation:none;opacity:0}}
+/* Aktions-Kasten CHF 345: dezent kupfern, sanftes Pulsieren */
+@keyframes pulseHot{0%,100%{box-shadow:0 0 0 0 rgba(212,153,112,0),inset 0 0 0 rgba(235,184,144,0);border-color:rgba(235,184,144,.55)}50%{box-shadow:0 0 26px 2px rgba(212,153,112,.35),inset 0 0 22px rgba(235,184,144,.12);border-color:rgba(235,184,144,1)}}
+.stat.hot{background:linear-gradient(160deg,rgba(235,184,144,.22),rgba(180,116,63,.08));border-color:rgba(235,184,144,.8);animation:pulseHot 2.6s ease-in-out infinite}
+.stat.hot span{color:#ebb890}
+@media(prefers-reduced-motion:reduce){.stat.hot{animation:none}}
+/* Aktion CHF 345: poppt immer wieder auf */
+@keyframes pop{0%,62%,100%{transform:scale(1)}70%{transform:scale(1.07)}78%{transform:scale(.98)}86%{transform:scale(1.035)}}
+.stat.hot,.deal.hot{animation:pop 3.2s ease-in-out infinite,pulseHot 3.2s ease-in-out infinite;transform-origin:center}
+.deal.hot{position:relative}
+@media(prefers-reduced-motion:reduce){.stat.hot,.deal.hot{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+</svg>
+
+<div class="progress" id="prog"></div><div class="glow" id="glow"></div>
+<header id="top">
+  <a href="#start" class="logo" aria-label="Fahrschule Tanner, Startseite"><img src="img/logo-nav-v2.png" alt="Fahrschule Tanner"></a>
+  <div class="hnav">
+    <a class="hwa" href="https://wa.me/41786594545" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="burger" id="open" aria-label="Menü öffnen"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="close" id="close" aria-label="Menü schliessen">×</button>
+  <nav>
+    <a href="#start">Start <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#angebote">Angebote <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#weg">Weg zum Fahrausweis <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#peter">Peter Tanner <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#bewertungen">Bewertungen <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#motorrad">Motorrad-Kalender <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#vku">VKU <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#preise">Preise <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#faq">Häufige Fragen <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#reservieren">Reservieren <svg class="arr"><use href="#arrow"/></svg></a>
+    <a href="#kontakt">Kontakt <svg class="arr"><use href="#arrow"/></svg></a>
+  </nav>
+  <div>
+    <div class="foot"><a href="https://wa.me/41786594545" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+41786594545">Telefon</a><a href="mailto:tannerdrive@bluewin.ch">E-Mail</a></div>
+  </div>
+</div>
+
+<a class="fab" href="https://wa.me/41786594545" target="_blank" rel="noopener" aria-label="Peter auf WhatsApp schreiben"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.2z"/></svg>WhatsApp</a>
+
+<main id="start">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="pic" role="img" aria-label="Logo der Fahrschule Tanner"><a class="sticker" id="vkuSticker" href="#vku"><small>Nächster VKU</small><b><span data-vku="short">21. + 22.12.</span></b></a><div class="marq" aria-hidden="true"><div><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Uzwil und Umgebung</span><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Uzwil und Umgebung</span><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Uzwil und Umgebung</span><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Uzwil und Umgebung</span></div></div></div>
+  <div class="txt">
+    <h1>Dein Ausweis<br><span class="o">Dein Tempo</span></h1>
+    <div class="row">
+      <a class="btn pri" href="#reservieren">Termin sichern <svg class="arr"><use href="#arrow"/></svg></a>
+      <a class="link" href="https://wa.me/41786594545?text=Hallo%20Peter%2C%20ich%20habe%20eine%20Frage." target="_blank" rel="noopener">Schreib Peter auf WhatsApp <svg class="arr"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="white sec intro" id="willkommen">
+  <div class="in">
+    <h2 class="fade">Sicher<br>klar<br>unterwegs</h2>
+    <p class="lead fade">Mit der Fahrschule Tanner in Uzwil kommst du sicher und stressfrei zu deinem Fahrausweis. Peter Tanner begleitet dich ruhig, erklärt klar und gibt dir ehrliche Rückmeldungen, damit du Schritt für Schritt Sicherheit gewinnst.</p>
+    <a class="btn fade" href="https://wa.me/41786594545?text=Hallo%20Peter%2C%20ich%20m%C3%B6chte%20mehr%20erfahren." target="_blank" rel="noopener">Frag Peter auf WhatsApp <svg class="arr"><use href="#arrow"/></svg></a>
+    <div class="linkrow fade"><a class="link" href="#angebote">Angebote <svg class="arr"><use href="#arrow"/></svg></a><a class="link" href="#motorrad">Motorrad-Kalender <svg class="arr"><use href="#arrow"/></svg></a><a class="link" href="#vku">VKU <svg class="arr"><use href="#arrow"/></svg></a><a class="link" href="#preise">Preise <svg class="arr"><use href="#arrow"/></svg></a></div>
+    <div class="two">
+      <p class="fade">Die Fahrstunden finden in Uzwil und Umgebung statt, dort, wo du später selbst unterwegs bist. Zum Angebot gehören Fahrstunden für das Auto, der Verkehrskundeunterricht (VKU) und der Motorradgrundkurs.</p>
+      <p class="fade">Der Unterricht ist auf dich abgestimmt: Du lernst in deinem Tempo, und Peter geht auf deine Fragen und Unsicherheiten ein. So bist du bei der Prüfung gut vorbereitet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ZAHLEN -->
+<section class="dark sec statement" id="zahlen">
+  <div class="in">
+    <h2 class="fade">Klare Preise<br>keine Überraschungen</h2>
+    <p class="lead fade">Du kennst die Kosten im Voraus. Bezahlen kannst du bequem per TWINT.</p>
+    <div class="stats">
+      <div class="stat fade"><b>CHF 87</b><span>pro Einzelfahrlektion (45 Minuten) in Uzwil und Umgebung</span></div>
+      <div class="stat hot fade"><b>CHF 345</b><span>Aktion: die ersten 5 Fahrlektionen, statt CHF 435</span></div>
+      <div class="stat fade"><b>CHF 129</b><span>für den ganzen VKU, <span data-vku="long">21. + 22. Dezember 2026</span></span></div>
+      <div class="stat fade"><svg class="sico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ebb890" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10" stroke-linecap="round"/></svg><b>CHF 100</b><span>einmalig für die Versicherung. Du bezahlst sie nur beim ersten Mal, vor der ersten Fahrstunde oder dem ersten Abo. Bei weiteren Buchungen entfällt sie.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANGEBOTE -->
+<section class="light sec" id="angebote">
+  <div class="in adv">
+    <div class="vlabel">Angebote</div>
+    <div>
+      <h2 class="fade" style="margin-bottom:56px">Such dir aus<br>womit du startest</h2>
+      <ul>
+        <li class="fade"><h3>Fahrstunden</h3><div class="p">ab CHF 69 <small>pro Lektion im 5er-Abo</small></div><p>Auto, auf Wunsch mit Schaltung oder Automatik. Einzellektion (45 Minuten) CHF 87, Abos mit Preisvorteil. Fahrstunden in Uzwil und Umgebung, persönlich und verständlich erklärt.</p><a class="link" href="#preise">Zu den Preisen <svg class="arr"><use href="#arrow"/></svg></a></li>
+        <li class="fade"><h3>VKU</h3><div class="p">CHF 129 <small>für den Kurs</small></div><p><span data-vku="long">21. + 22. Dezember 2026</span>. Zwei Kurstage, die du komplett besuchst.</p><a class="link" href="#vku">Zum VKU <svg class="arr"><use href="#arrow"/></svg></a></li>
+        <li class="fade"><h3>Motorradgrundkurs</h3><div class="p">CHF 540 <small>pro Grundkurs</small></div><p>Kategorie A, A1 und A35kW. Wähle deinen Starttermin im Kalender aus.</p><a class="link" href="#motorrad">Starttermin wählen <svg class="arr"><use href="#arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WEG ZUM FAHRAUSWEIS -->
+<section class="dark2 sec way" id="weg">
+  <div class="in">
+    <h2 class="fade">Dein Weg<br>zum Fahrausweis</h2>
+    <p class="lead fade">Das brauchst du für den Auto-Fahrausweis (Kategorie B) im Kanton St. Gallen, in der richtigen Reihenfolge. Peter begleitet dich dabei.</p>
+    <div class="alert fade"><span class="dot"></span><div><b>Neu ab 1. Januar 2027</b><p>Der VKU ist dann Pflicht, bevor du dich zur Theorieprüfung anmelden darfst, und seine Inhalte werden prüfungsrelevant. Die Theorieprüfung hat neu 55 statt 50 Fragen. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung/neuerungen-fahrausbildung-2027.html" target="_blank" rel="noopener">Alle Details beim Strassenverkehrsamt</a></p></div></div>
+    <div class="steps7">
+      <div class="st fade"><div class="n">01</div><h3>Nothelferkurs</h3><p>Für den ersten Lernfahrausweis brauchst du eine Bescheinigung. Der Nothelferausweis gilt nach dem Kurs sechs Jahre.</p><a class="link" href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/nothelferkurs.html" target="_blank" rel="noopener">Infos zum Nothelferkurs <svg class="arr"><use href="#arrow"/></svg></a></div>
+      <div class="st fade"><div class="n">02</div><h3>Sehtest</h3><p>Bei einer anerkannten Optikerin, einem Optiker oder bei der Augenärztin. Das Ergebnis wird direkt auf dem Gesuch eingetragen und gilt zwei Jahre.</p><a class="link" href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/lernfahrausweis.html" target="_blank" rel="noopener">Infos zum Gesuch <svg class="arr"><use href="#arrow"/></svg></a></div>
+      <div class="st fade"><div class="n">03</div><h3>Gesuch einreichen</h3><p>Persönlich beim Einwohneramt deiner Wohngemeinde oder beim Strassenverkehrsamt in St. Gallen. Frühestens einen Monat vor dem Mindestalter. Per E-Mail geht es nicht.</p><a class="link" href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/lernfahrausweis.html" target="_blank" rel="noopener">Zum Lernfahrausweis <svg class="arr"><use href="#arrow"/></svg></a></div>
+      <div class="st fade"><div class="n">04</div><h3>VKU bei Peter</h3><p>Der Verkehrskundeunterricht dauert zwei Tage. Nächster Kurs: <span data-vku="long">21. + 22. Dezember 2026</span>, CHF 129.–</p><a class="link" href="#vku">Zum VKU <svg class="arr"><use href="#arrow"/></svg></a></div>
+      <div class="st fade"><div class="n">05</div><h3>Theorieprüfung</h3><p>Ohne Termin, du kommst mit deiner Zulassungskarte zu den Prüfungszeiten vorbei. Mit bestandener Prüfung erhältst du automatisch den Lernfahrausweis.</p><a class="link" href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung.html" target="_blank" rel="noopener">Prüfungszeiten ansehen <svg class="arr"><use href="#arrow"/></svg></a></div>
+      <div class="st fade"><div class="n">06</div><h3>Fahrstunden und Prüfung</h3><p>Peter bereitet dich auf die praktische Prüfung vor. Die Anmeldung kann über die Fahrschule laufen.</p><a class="link" href="#preise">Fahrstunden und Abos <svg class="arr"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="amt fade">
+      <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise.html" target="_blank" rel="noopener">Strassenverkehrsamt St. Gallen <svg class="arr"><use href="#arrow"/></svg></a>
+      <a href="https://www.sg.ch/verkehr/strassenverkehr/pruefungstermine0.html" target="_blank" rel="noopener">Prüfungstermine <svg class="arr"><use href="#arrow"/></svg></a>
+      <a href="https://www.sg.ch/verkehr/strassenverkehr/unsere-pruefstellen.html" target="_blank" rel="noopener">Prüfstellen <svg class="arr"><use href="#arrow"/></svg></a>
+      <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/elektronischer-lernfahrausweis--elfa-.html" target="_blank" rel="noopener">Elektronischer Lernfahrausweis <svg class="arr"><use href="#arrow"/></svg></a>
+      <a href="https://ch.ch/de/lernfahrausweis-beantragen" target="_blank" rel="noopener">ch.ch: Lernfahrausweis <svg class="arr"><use href="#arrow"/></svg></a>
+      <a href="tel:+41582292222">Strassenverkehrsamt: 058 229 22 22 <svg class="arr"><use href="#arrow"/></svg></a>
+    </div>
+    <p class="srcnote fade">Alle Angaben ohne Gewähr, Stand Ende November 2026. Massgebend sind immer die aktuellen Informationen des Strassenverkehrs- und Schifffahrtsamts des Kantons St. Gallen.</p>
+  </div>
+</section>
+
+<!-- PETER -->
+<section class="dark2 sec" id="peter">
+  <div class="in peter">
+    <div class="photo fade" role="img" aria-label="Peter Tanner, Fahrlehrer der Fahrschule Tanner"></div>
+    <div>
+      <h2 class="fade">Peter Tanner</h2>
+      <div class="sub fade">Dein Fahrlehrer in Uzwil · Klar · Ruhig · Mit Humor</div>
+      <p class="t fade">Peter Tanner ist Fahrlehrer in Uzwil. Er unterrichtet klar, ruhig und persönlich. Du weisst jederzeit, woran du bist, und wirst in deinem Tempo zum sicheren Fahren geführt.</p>
+      <div class="cards">
+        <div class="card fade"><b>01</b><h3>Direkt</h3><p>Klare Ansagen</p></div>
+        <div class="card fade"><b>02</b><h3>Entspannt</h3><p>Ruhige Begleitung</p></div>
+        <div class="card fade"><b>03</b><h3>Modern</h3><p>Auto, VKU und Motorrad</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEWERTUNGEN -->
+<section class="dark sec rev" id="bewertungen">
+  <div class="in">
+    <h2 class="fade">Das sagen<br>Fahrschüler</h2>
+    <div class="revgrid">
+      <div class="score fade">
+        <div class="stars" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+        <div class="num">5 <small>von 5</small></div>
+        <p>Durchschnitt aus über 25 Bewertungen auf fahrlehrervergleich.ch</p>
+        <!-- Link zum Profil auf fahrlehrervergleich.ch folgt, sobald die neue Adresse bekannt ist -->
+      </div>
+      <div class="praise fade">
+        <h3>Das loben Fahrschüler besonders</h3>
+        <ul>
+          <li>Viel Geduld</li>
+          <li>Humor und gute Stimmung im Auto</li>
+          <li>Sichere Vorbereitung auf die Prüfung</li>
+          <li>Faire Preise ohne Überraschungen</li>
+        </ul>
+        <p class="srcnote">Zusammengefasst aus den Bewertungen im Schweizer Fahrlehrervergleich. Bewertungen geben die Meinung einzelner Fahrschüler wieder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTORRAD KALENDER -->
+<section class="white sec cal" id="motorrad">
+  <div class="in">
+    <h2 class="fade">Dein Starttermin<br>auf zwei Rädern</h2>
+    <p class="lead fade">Motorradgrundkurs für CHF 540, Kategorie A, A1 und A35kW. Tippe auf einen markierten Tag und bezahl direkt per TWINT. Die Termine sind noch Beispiele zum Ausprobieren.</p>
+    <div class="months" id="months"></div>
+    <div class="sel">
+      <div><div class="lbl">Dein gewählter Termin</div><div class="tt" id="selTitle">Noch kein Termin gewählt</div><div style="opacity:.85" id="selSub">Tippe oben auf einen markierten Tag.</div></div>
+      <div class="col">
+        <a class="pay" id="pay" href="#motorrad"><img src="img/twint.png" alt="TWINT"><span id="payLabel">Mit TWINT bezahlen</span></a>
+        <a class="btn" id="waCourse" style="justify-content:center" href="https://wa.me/41786594545" target="_blank" rel="noopener">Lieber per WhatsApp anfragen</a>
+        <div class="note">Die Kursanmeldung ist erst gültig, sobald die Zahlung auf dem Konto eingegangen ist. Der TWINT-Zahlungslink wird noch verbunden, das hier ist die Vorschau.</div>
+      </div>
+    </div>
+    <div class="bring fade">
+      <h3>Das brauchst du für die Motorradprüfung</h3>
+      <p>Mindestausrüstung laut Strassenverkehrsamt St. Gallen. Fehlt sie, kann die Prüfung nicht gefahren werden.</p>
+      <ul><li>Geprüfter Schutzhelm</li><li>Motorradhandschuhe</li><li>Motorradjacke oder Jacke mit langen Ärmeln</li><li>Motorradhose oder lange Hose</li><li>Motorradstiefel oder feste, geschlossene Schuhe</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- VKU -->
+<section class="light sec rows" id="vku">
+  <div class="in">
+    <h2 class="fade">Dein VKU<br>in 2 Tagen</h2>
+    <div class="rowitem fade"><span>01</span><div>Preis<small>für den ganzen Kurs</small></div><b>CHF 129</b></div>
+    <div class="rowitem fade"><span>02</span><div>Termine<small><span data-vku="days">Montag und Dienstag</span></small></div><b><span data-vku="num">21. + 22.12.2026</span></b></div>
+    <div class="rowitem fade"><span>03</span><div>Umfang<small>immer beide Tage zusammen</small></div><b>2 Kurstage</b></div>
+    <div class="rowitem fade"><span>04</span><div>Kurszeiten<small>bekommst du nach der Anmeldung</small></div><b>auf Anfrage</b></div>
+    <div class="rowitem fade" id="vkuMore" hidden><span>05</span><div>Weitere Termine<small id="vkuMoreList"></small></div><b></b></div>
+    <a class="btn fade" href="https://tinyurl.com/VKU-Treffpoint-Uzwil" target="_blank" rel="noopener">VKU reservieren <svg class="arr"><use href="#arrow"/></svg></a>
+    <p class="after fade">Der VKU dauert zwei Tage und muss immer vollständig besucht werden. Die Kursanmeldung ist erst gültig, sobald die Zahlung auf dem Konto eingegangen ist.</p>
+  </div>
+</section>
+
+<!-- ZITAT + AUTO -->
+<section class="dark sec" id="unterwegs">
+  <div class="in drive">
+    <div class="fade">
+      <blockquote>Sicher ans Ziel, Schritt für Schritt</blockquote>
+      <cite>Der erste Schritt zum Fahrausweis beginnt mit einer Anfrage</cite>
+    </div>
+    <div class="car fade"><img src="img/auto-neu.jpg" alt="Schwarzes Fahrschulauto von Peter Tanner mit Tanner-Fahrschule-Beschriftung"><span>UNTERWEGS MIT FAHRSCHULE TANNER</span></div>
+  </div>
+</section>
+
+<!-- PREISE -->
+<section class="white sec rows" id="preise">
+  <div class="in">
+    <h2 class="fade">Preise</h2>
+    <div class="deals">
+      <article class="deal fade">
+        <h3>Einzelfahrlektion</h3>
+        <div class="big" style="margin-top:14px">CHF 87.–</div>
+        <p class="per">Eine Fahrlektion (45 Minuten) in Uzwil und Umgebung</p>
+        <div style="flex:1"></div>
+        <a class="btn" href="#reservieren" data-offer="Einzelfahrlektion – CHF 87" style="margin-top:22px">Lektion buchen <svg class="arr"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="deal hot fade">
+        <div class="tag">Aktion</div>
+        <h3>Aktion: die ersten 5 Fahrlektionen</h3>
+        <div class="old">CHF 435.–</div>
+        <div class="big">CHF 345.–</div>
+        <p class="per">Pro Lektion CHF 69.– statt CHF 87.–. Gesamtpreis CHF 345.– statt CHF 435.–</p>
+        <div class="save">Du sparst CHF 90.–</div>
+        <a class="btn" href="#reservieren" data-offer="5er-Abo Aktion – CHF 345">5er-Abo sichern <svg class="arr"><use href="#arrow"/></svg></a>
+      </article>
+      <article class="deal fade">
+        <h3>10er-Fahrlektionen-Abo</h3>
+        <div class="old">CHF 870.–</div>
+        <div class="big">CHF 800.–</div>
+        <p class="per">10 Fahrlektionen à CHF 80.–</p>
+        <div class="save">Du sparst CHF 70.–</div>
+        <a class="btn" href="#reservieren" data-offer="10er-Abo – CHF 800">10er-Abo anfragen <svg class="arr"><use href="#arrow"/></svg></a>
+      </article>
+    </div>
+    <p class="fade" style="margin:-26px 0 44px;font-size:16px;opacity:.85">Dazu kommt einmalig CHF 100.– für die Versicherung. Die Versicherung bezahlst du nur beim ersten Mal, und zwar zuerst: ohne sie kannst du keine erste Fahrstunde und kein Abo buchen. Bei weiteren Buchungen entfällt sie.</p>
+    <div class="rowitem fade"><span>01</span><div>Einzelfahrlektion<small>45 Minuten</small></div><b>CHF 87.–</b></div>
+    <div class="rowitem fade"><span>02</span><div>VKU, ganzer Kurs<small><span data-vku="num">21. + 22.12.2026</span></small></div><b>CHF 129.–</b></div>
+    <div class="rowitem fade"><span>03</span><div>Versicherung<small>nur beim ersten Mal, wird vor der ersten Buchung bezahlt</small></div><b>CHF 100.–</b></div>
+    <div class="rowitem fade"><span>04</span><div>Motorradgrundkurs<small>Kategorie A / A1 / A35kW</small></div><b>CHF 540.–</b></div>
+    <h3 class="fade" style="margin:64px 0 10px">Dazu kommt beim Kanton</h3>
+    <p class="after fade" style="margin:0 0 26px">Diese Gebühren bezahlst du direkt beim Strassenverkehrsamt St. Gallen. Stand laut Kanton: Oktober 2026, ohne Gewähr.</p>
+    <div class="rowitem fade"><span>01</span><div>Gesuch um Lernfahrausweis</div><b>CHF 30.–</b></div>
+    <div class="rowitem fade"><span>02</span><div>Theorieprüfung</div><b>CHF 30.–</b></div>
+    <div class="rowitem fade"><span>03</span><div>Praktische Prüfung Auto (B)<small>Motorrad A / A1: ebenfalls CHF 150.–</small></div><b>CHF 150.–</b></div>
+    <p class="after fade">Nothelferkurs und Sehtest kosten je nach Anbieter unterschiedlich. <a href="https://www.sg.ch/verkehr/strassenverkehr/pruefungstermine0/termindisposition-fuehrerpruefung.html" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Gebühren beim Strassenverkehrsamt</a></p>
+    <p class="after fade" style="margin-top:46px">Alle Preise in Schweizer Franken. Fahrstunden und Abos bezahlst du im Voraus per TWINT oder in der ersten Fahrstunde bar. Den TWINT-Link schickt dir Peter auf Anfrage per WhatsApp.</p>
+    <a class="btn fade" href="https://wa.me/41786594545?text=Hallo%20Peter%2C%20kannst%20du%20mir%20bitte%20einen%20TWINT-Link%20schicken%3F" target="_blank" rel="noopener">TWINT-Link anfragen <svg class="arr"><use href="#arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="light sec faq" id="faq">
+  <div class="in">
+    <h2 class="fade">Häufige Fragen</h2>
+    <details class="fade"><summary>Wer darf mich auf Lernfahrten begleiten?</summary><p>Bei Lernfahrten der Kategorie B muss immer eine Begleitperson dabei sein. Sie muss mindestens 23 Jahre alt sein und seit mindestens drei Jahren den Führerausweis der Kategorie B besitzen. Quelle: <a href="https://www.sg.ch/news/sgch_kantonspolizei/2021/02/kapo-ratgeber--lernfahrten.html" target="_blank" rel="noopener">Kantonspolizei St. Gallen</a></p></details>
+    <details class="fade"><summary>Brauche ich einen Nothelferkurs?</summary><p>Ja, für den ersten Lernfahrausweis der Kategorien A, A1, B oder B1 musst du eine Bescheinigung über einen Nothelferkurs beilegen. Wer schon einen Führerausweis dieser Kategorien hat, ist befreit.</p></details>
+    <details class="fade"><summary>Muss ich mich für die Theorieprüfung anmelden?</summary><p>Nein. Im Kanton St. Gallen läuft die Theorieprüfung nach dem «open door»-Prinzip. Du kommst ohne Voranmeldung zu den Prüfungszeiten vorbei und bringst deine Zulassungskarte mit. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung.html" target="_blank" rel="noopener">Prüfungszeiten</a></p></details>
+    <details class="fade"><summary>Was ändert sich 2027 beim VKU?</summary><p>Ab 1. Januar 2027 ist der VKU Pflicht, bevor du dich zur Theorieprüfung anmelden darfst. Wer die Theorie bis Ende Dezember 2026 besteht, ist von den Änderungen nicht betroffen. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung/neuerungen-fahrausbildung-2027.html" target="_blank" rel="noopener">Details beim Kanton</a></p></details>
+    <details class="fade"><summary>Schalt- oder Automatikfahrzeug?</summary><p>Beides ist möglich. Sag Peter bei der Anfrage, womit du fahren möchtest.</p></details>
+    <details class="fade"><summary>Was gilt, wenn ich eine Fahrstunde absagen muss?</summary><p>Bis 24 Stunden vor der Fahrstunde kannst du kostenlos absagen oder verschieben. Bei späterer Absage oder wenn du nicht erscheinst, wird die Lektion verrechnet. Schreib Peter dafür einfach auf WhatsApp.</p></details>
+    <details class="fade"><summary>Wie bezahle ich?</summary><p>Du kannst bequem per TWINT bezahlen. Den Zahlungslink schickt dir Peter auf Anfrage per WhatsApp.</p></details>
+    <details class="fade"><summary>Wie reserviere ich eine Fahrstunde?</summary><p>Wähle unten im Formular dein Angebot, trag deine Angaben ein und schick die Anfrage per WhatsApp ab. Peter meldet sich bei dir. <a href="#reservieren">Zum Formular</a></p></details>
+  </div>
+</section>
+
+<!-- RESERVIEREN -->
+<section class="light sec" id="reservieren">
+  <div class="in">
+    <h2 class="fade">In 3 Schritten<br>zur Anfrage</h2>
+    <div class="rows" style="margin-bottom:30px">
+      <div class="rowitem fade"><span>01</span><div>Such dir dein Angebot aus</div><b></b></div>
+      <div class="rowitem fade"><span>02</span><div>Trag deine Angaben ein</div><b></b></div>
+      <div class="rowitem fade"><span>03</span><div>Schick die Anfrage per WhatsApp ab</div><b></b></div>
+      <div class="rowitem fade"><span>04</span><div>Kurse (VKU, Motorrad): Zahlung im Voraus<small>Die Kursanmeldung ist erst gültig, sobald die Zahlung auf dem Konto eingegangen ist.</small></div><b></b></div>
+    </div>
+    <form class="form fade" id="form" novalidate>
+      <div class="fl">Angebot</div>
+      <div class="pills" id="offers"></div>
+      <label for="f-name">Name *</label>
+      <input id="f-name" type="text" autocomplete="name">
+      <div class="f2">
+        <div><label for="f-phone">Handynummer</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+        <div><label for="f-date">Wunschtermin</label><input id="f-date" type="text"></div>
+      </div>
+      <div class="fl">Tageszeit *</div>
+      <div class="pills" id="times"></div>
+      <label for="f-msg">Nachricht</label>
+      <textarea id="f-msg" rows="2"></textarea>
+      <div class="err" id="err" role="alert"></div>
+      <a class="btn wa" id="send" href="https://wa.me/41786594545" target="_blank" rel="noopener">Anfrage per WhatsApp senden <svg class="arr" style="color:#0a0d10"><use href="#arrow"/></svg></a>
+    </form>
+    <div class="terms fade">
+      <h3>Absage und Verschiebung</h3>
+      <div class="tg">
+        <div class="t"><b>24 h</b><span>vorher kostenlos absagen oder verschieben</span></div>
+        <div class="t"><b>Später</b><span>oder ohne Absage: Die Lektion wird verrechnet</span></div>
+        <div class="t"><b>WhatsApp</b><span>Absagen und Verschiebungen am einfachsten per Nachricht an Peter</span></div>
+      </div>
+    </div>
+    <p class="hint fade">Deine Anfrage ist noch keine bestätigte Buchung, Peter meldet sich bei dir. Deine Daten werden nicht auf der Website gespeichert, sondern nur in der WhatsApp-Nachricht.</p>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="dark sec ready" id="kontakt">
+  <div class="in">
+    <h2 class="fade">Fragen?<br>Schreib Peter</h2>
+    <p class="fade">Fahrschule Tanner · Peter Tanner, Fahrlehrer<br>Uzwil und Umgebung</p>
+    <div class="row fade">
+      <a class="btn wa" href="https://wa.me/41786594545" target="_blank" rel="noopener">WhatsApp: +41 78 659 45 45 <svg class="arr" style="color:#0a0d10"><use href="#arrow"/></svg></a>
+      <a class="btn" href="tel:+41786594545">Anrufen <svg class="arr"><use href="#arrow"/></svg></a>
+      <a class="btn" href="mailto:tannerdrive@bluewin.ch">E-Mail <svg class="arr"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="panel">
+  <div class="sec in" style="width:100%">
+    <div class="fgrid">
+      <a href="#weg">Weg zum Fahrausweis <svg class="arr"><use href="#arrow"/></svg></a>
+      <a class="r" href="#faq">Häufige Fragen <svg class="arr"><use href="#arrow"/></svg></a>
+      <a href="#angebote">Angebote <svg class="arr"><use href="#arrow"/></svg></a>
+      <a class="r" href="#peter">Peter <svg class="arr"><use href="#arrow"/></svg></a>
+      <a href="#motorrad">Motorrad-Kalender <svg class="arr"><use href="#arrow"/></svg></a>
+      <a class="r" href="#vku">VKU <svg class="arr"><use href="#arrow"/></svg></a>
+      <a href="#preise">Preise <svg class="arr"><use href="#arrow"/></svg></a>
+      <a class="r" href="#kontakt">Kontakt <svg class="arr"><use href="#arrow"/></svg></a>
+      <a href="#" data-dlg="impressum">Impressum <svg class="arr"><use href="#arrow"/></svg></a>
+      <a class="r" href="#" data-dlg="datenschutz">Datenschutz <svg class="arr"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="flogo"><img src="img/logo-nav-v2.png" alt="Fahrschule Tanner"></div>
+    <div class="copy">© 2026 Fahrschule Tanner · Uzwil und Umgebung<br><span class="addr">Peter Tanner · Brübach 13 · 9245 Sonnental</span></div>
+  </div>
+</footer>
+
+<div class="ck" id="ck" role="region" aria-label="Hinweis zu Cookies"><p>Diese Seite verwendet keine Cookies und kein Tracking. <a href="#" data-dlg="datenschutz">Mehr im Datenschutz</a></p><button type="button" id="ckOk">Verstanden</button></div>
+
+<dialog id="impressum"><h2>Impressum</h2>
+<h3>Betreiber</h3><p>Fahrschule Tanner<br>Peter Tanner, Fahrlehrer<br>Brübach 13<br>9245 Sonnental</p>
+<h3>Kontakt</h3><p>Telefon und WhatsApp: +41 78 659 45 45<br>E-Mail: tannerdrive@bluewin.ch</p>
+<h3>Haftungsausschluss</h3><p>Die Angaben auf dieser Seite wurden sorgfältig zusammengestellt. Für Richtigkeit und Aktualität, vor allem bei Angaben und Gebühren des Strassenverkehrsamts, wird keine Gewähr übernommen. Massgebend sind die Informationen des Strassenverkehrs- und Schifffahrtsamts des Kantons St. Gallen. Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.</p>
+<button class="btn" data-close>Schliessen</button></dialog>
+<dialog id="datenschutz"><h2>Datenschutz</h2>
+<h3>Verantwortlich</h3><p>Peter Tanner, Fahrschule Tanner, Brübach 13, 9245 Sonnental. Kontakt: tannerdrive@bluewin.ch</p>
+<h3>Was beim Besuch passiert</h3><p>Beim Aufruf dieser Seite verarbeitet der Hosting-Anbieter technisch notwendige Daten wie IP-Adresse, Zeitpunkt und Browsertyp. Diese Seite setzt keine Cookies, kein Tracking und keine Analyse-Werkzeuge ein. Die Schriften werden von dieser Seite selbst ausgeliefert und nicht von Google geladen.</p>
+<h3>Cookies</h3><p>Diese Seite verwendet keine Cookies. Wenn du den Hinweis am unteren Rand mit «Verstanden» schliesst, merkt sich dein Browser das im lokalen Speicher, damit der Hinweis nicht bei jedem Besuch erscheint. Es werden keine Daten an uns oder Dritte übermittelt. Du kannst diesen Eintrag jederzeit in deinen Browser-Einstellungen löschen.</p>
+<h3>Reservierung und Kontakt</h3><p>Das Formular speichert nichts auf dieser Seite. Mit dem Absenden öffnet sich WhatsApp mit deiner vorbereiteten Nachricht. Erst wenn du sie in WhatsApp abschickst, erhält Peter deine Angaben (Name, Telefonnummer, Wunschtermin, Nachricht). Dabei gelten die Datenschutzbestimmungen von WhatsApp. Peter verwendet deine Angaben nur, um deine Anfrage zu beantworten und die Fahrstunden zu organisieren.</p>
+<h3>Bezahlung</h3><p>Zahlungen laufen über TWINT. Den Zahlungslink schickt dir Peter per WhatsApp. Diese Seite verarbeitet keine Zahlungsdaten.</p>
+<h3>Externe Links</h3><p>Diese Seite verlinkt auf Seiten des Kantons St. Gallen, von ch.ch und auf WhatsApp. Für deren Datenbearbeitung sind die jeweiligen Betreiber verantwortlich.</p>
+<h3>Deine Rechte</h3><p>Du kannst jederzeit Auskunft über deine Daten verlangen sowie deren Berichtigung oder Löschung. Schreib dazu an tannerdrive@bluewin.ch.</p>
+<p style="opacity:.7;font-size:14px">Stand: November 2026. Hosting-Angaben werden mit dem Start der Seite ergänzt.</p>
+<button class="btn" data-close>Schliessen</button></dialog>
+
+<script src="vku-termine.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+
+  /* Menü */
+  var m=$('menu');
+  function o(v){m.classList.toggle('open',v);m.setAttribute('aria-hidden',!v);document.body.style.overflow=v?'hidden':''}
+  $('open').onclick=function(){o(true)};
+  $('close').onclick=function(){o(false)};
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){o(false)})});
+
+  /* Panels: Seiten bleiben stehen, die nächste schiebt sich darüber */
+  var panels=[].slice.call(document.querySelectorAll('main > *, footer.panel'));
+  panels.forEach(function(p,i){p.classList.add('panel');p.style.zIndex=i+1});
+  function stick(){var vh=innerHeight;panels.forEach(function(p){p.style.top=Math.min(0,vh-p.offsetHeight)+'px'})}
+  function dim(){
+    var vh=innerHeight;
+    panels.forEach(function(p,i){
+      var n=panels[i+1];if(!n)return;
+      var t=n.getBoundingClientRect().top,pr=Math.max(0,Math.min(1,1-t/vh));
+      p.style.setProperty('--dim',(pr*.5).toFixed(3));
+    });
+  }
+  stick();dim();
+  addEventListener('resize',function(){stick();dim()});
+  addEventListener('load',function(){stick();dim()});
+  addEventListener('scroll',dim,{passive:true});
+
+  /* Einblenden */
+  panels.forEach(function(p){p.querySelectorAll('.fade').forEach(function(e,k){e.style.transitionDelay=(k*0.09)+'s'})});
+  var fades=[].slice.call(document.querySelectorAll('.fade'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+    fades.forEach(function(f){io.observe(f)});
+  }else{fades.forEach(function(f){f.classList.add('on')})}
+
+  /* Kalender: Beispiel-Kurstage (Samstage) Januar bis März 2027 */
+  var WA='https://wa.me/41786594545?text=';
+  var MN=['','Januar','Februar','März'];
+  var COURSE={1:[16,30],2:[13,27],3:[13,27]};
+  var DEFS=[[1,'Januar 2027',31,4],[2,'Februar 2027',28,0],[3,'März 2027',31,0]];
+  var st={offer:'Einzelfahrlektion – CHF 87',time:'Flexibel',sel:''};
+
+  function buildCalendar(){
+    var host=$('months');host.innerHTML='';
+    DEFS.forEach(function(d){
+      var mo=document.createElement('div');mo.className='month';
+      mo.innerHTML='<h3>'+d[1]+'</h3><div class="dow"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>';
+      var g=document.createElement('div');g.className='days';
+      for(var i=0;i<d[3];i++){g.appendChild(document.createElement('div'))}
+      for(var n=1;n<=d[2];n++){
+        if(COURSE[d[0]].indexOf(n)>=0){
+          var b=document.createElement('button');b.type='button';b.className='day';b.textContent=n;
+          var key='2027-'+d[0]+'-'+n;
+          b.setAttribute('aria-label','Kursstart am '+n+'. '+MN[d[0]]+' 2027');
+          b.setAttribute('aria-pressed',st.sel===key?'true':'false');
+          b.addEventListener('click',(function(k){return function(){st.sel=k;st.offer='Motorradgrundkurs – CHF 540';render()}})(key));
+          g.appendChild(b);
+        }else{var x=document.createElement('div');x.className='day';x.textContent=n;g.appendChild(x)}
+      }
+      mo.appendChild(g);host.appendChild(mo);
+    });
+  }
+  function pills(id,list,key){
+    var host=$(id);host.innerHTML='';
+    list.forEach(function(it){
+      var b=document.createElement('button');b.type='button';b.textContent=it[1];
+      b.setAttribute('aria-pressed',st[key]===it[0]?'true':'false');
+      b.addEventListener('click',function(){st[key]=it[0];render()});
+      host.appendChild(b);
+    });
+  }
+  function render(){
+    buildCalendar();
+    pills('offers',['Einzelfahrlektion – CHF 87','5er-Abo Aktion – CHF 345','10er-Abo – CHF 800','VKU – CHF 129','Motorradgrundkurs – CHF 540'].map(function(t){return [t,t]}),'offer');
+    pills('times',['Flexibel','Morgens','Mittags','Nachmittags','Abends'].map(function(t){return [t,t]}),'time');
+    var pay=$('pay'),wa='Hallo Peter, ich interessiere mich für den Motorradgrundkurs. Welche Termine gibt es?';
+    if(st.sel){
+      var p=st.sel.split('-');
+      $('selTitle').textContent='Samstag, '+p[2]+'. '+MN[+p[1]]+' '+p[0];
+      $('selSub').textContent='Motorradgrundkurs · Kategorie A / A1 / A35kW · CHF 540';
+      $('payLabel').textContent='Mit TWINT bezahlen · CHF 540';
+      pay.className='pay on';
+      wa='Hallo Peter, ich möchte mich für den Motorradgrundkurs am '+p[2]+'. '+MN[+p[1]]+' '+p[0]+' anmelden.';
+    }else{
+      $('selTitle').textContent='Noch kein Termin gewählt';
+      $('selSub').textContent='Tippe oben auf einen markierten Tag.';
+      $('payLabel').textContent='Mit TWINT bezahlen';
+      pay.className='pay';
+    }
+    $('waCourse').href=WA+encodeURIComponent(wa);
+    updateSend();
+  }
+  function val(id){return $(id).value.trim()}
+  function updateSend(){
+    var t='Hallo Peter, ich möchte reservieren: '+st.offer+'. Name: '+val('f-name')+'. Tageszeit: '+st.time
+      +(val('f-date')?'. Wunschtermin: '+val('f-date'):'')+(val('f-phone')?'. Handy: '+val('f-phone'):'')+(val('f-msg')?'. '+val('f-msg'):'');
+    $('send').href=WA+encodeURIComponent(t);
+  }
+  ['f-name','f-phone','f-date','f-msg'].forEach(function(id){$(id).addEventListener('input',function(){updateSend();$('err').textContent=''})});
+  $('send').addEventListener('click',function(e){
+    if(!val('f-name')){e.preventDefault();$('err').textContent='Bitte gib deinen Namen an.';$('f-name').focus()}
+  });
+  $('form').addEventListener('submit',function(e){e.preventDefault()});
+  document.querySelectorAll('[data-offer]').forEach(function(a){a.addEventListener('click',function(){st.offer=a.getAttribute('data-offer');render()})});
+  render();
+
+  /* Fortschritt und Glanz */
+  var prog=$('prog'),glow=$('glow');
+  function pr(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+  addEventListener('scroll',pr,{passive:true});pr();
+  addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+
+  /* Cookie-Hinweis */
+  try{ if(!localStorage.getItem('ck-ok')){ setTimeout(function(){$('ck').classList.add('show')},1200) } }catch(e){ $('ck').classList.add('show') }
+  $('ckOk').addEventListener('click',function(){ $('ck').classList.remove('show'); try{localStorage.setItem('ck-ok','1')}catch(e){} });
+
+  /* Impressum und Datenschutz */
+  document.querySelectorAll('[data-dlg]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$(a.dataset.dlg).showModal()})});
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});
+})();
+
+/* VKU-Termine automatisch */
+(function(){try{
+var T=(window.VKU_TERMINE||[]).slice().sort(function(a,b){return a.start<b.start?-1:1});
+var now=new Date(),td=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+if(window.VKU_HEUTE)td=window.VKU_HEUTE;
+var up=T.filter(function(t){return t.end>=td});
+var M=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],D=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+function P(x){var a=x.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function f(t){var a=P(t.start),b=P(t.end),same=t.start===t.end;
+ var two=a.getMonth()===b.getMonth();
+ return {long:same?a.getDate()+'. '+M[a.getMonth()]+' '+a.getFullYear():(two?a.getDate()+'. + '+b.getDate()+'. '+M[b.getMonth()]+' '+b.getFullYear():a.getDate()+'. '+M[a.getMonth()]+' + '+b.getDate()+'. '+M[b.getMonth()]+' '+b.getFullYear()),
+ short:same?a.getDate()+'.'+(a.getMonth()+1)+'.':a.getDate()+'. + '+b.getDate()+'.'+(b.getMonth()+1)+'.',
+ num:same?a.getDate()+'.'+(a.getMonth()+1)+'.'+a.getFullYear():a.getDate()+'. + '+b.getDate()+'.'+(b.getMonth()+1)+'.'+b.getFullYear(),
+ days:same?D[a.getDay()]:D[a.getDay()]+' und '+D[b.getDay()]}}
+var fb={long:'Termine auf Anfrage',short:'auf Anfrage',num:'auf Anfrage',days:'nach Absprache'};
+var n=up.length?f(up[0]):fb;
+document.querySelectorAll('[data-vku]').forEach(function(e){e.textContent=n[e.getAttribute('data-vku')]});
+var st=document.getElementById('vkuSticker');if(st&&!up.length)st.hidden=true;
+if(up.length>1){document.getElementById('vkuMoreList').textContent=up.slice(1,4).map(function(t){return f(t).num}).join(' · ');document.getElementById('vkuMore').hidden=false}
+}catch(e){}})();
+</script>
+</body>
+</html>
