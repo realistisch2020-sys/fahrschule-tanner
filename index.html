@@ -714,6 +714,9 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:
     <form class="form fade" id="form" novalidate>
       <div class="fl">Angebot</div>
       <div class="pills" id="offers"></div>
+      <div class="fl" id="firstL">Erste Buchung bei Peter?</div>
+      <div class="pills" id="first"></div>
+      <p class="note" id="firstNote" style="margin:10px 0 0"></p>
       <label for="f-name">Name *</label>
       <input id="f-name" type="text" autocomplete="name">
       <div class="f2">
@@ -743,10 +746,9 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:
 <section class="dark sec ready" id="kontakt">
   <div class="in">
     <h2 class="fade">Fragen?<br>Schreib Peter</h2>
-    <p class="fade">Fahrschule Tanner · Peter Tanner, dein Fahrlehrer in der Ostschweiz<br>Uzwil und Ostschweiz</p>
+    <p class="fade">Fahrschule Tanner · Peter Tanner<br>Dein Fahrlehrer in der Ostschweiz</p>
     <div class="row fade">
       <a class="btn wa" href="https://wa.me/41786594545" target="_blank" rel="noopener">WhatsApp: +41 78 659 45 45 <svg class="arr" style="color:#0a0d10"><use href="#arrow"/></svg></a>
-      <a class="btn" href="tel:+41786594545">Anrufen <svg class="arr"><use href="#arrow"/></svg></a>
       <a class="btn" href="mailto:tannerdrive@bluewin.ch">E-Mail <svg class="arr"><use href="#arrow"/></svg></a>
     </div>
   </div>
@@ -833,7 +835,7 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:
   var MN=['','Januar','Februar','März'];
   var COURSE={1:[16,30],2:[13,27],3:[13,27]};
   var DEFS=[[1,'Januar 2027',31,4],[2,'Februar 2027',28,0],[3,'März 2027',31,0]];
-  var st={offer:'Einzelfahrlektion – CHF 87',time:'Flexibel',sel:''};
+  var st={offer:'Einzelfahrlektion – CHF 87',time:'Flexibel',sel:'',first:'ja'};
 
   function buildCalendar(){
     var host=$('months');host.innerHTML='';
@@ -867,6 +869,13 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:
   function render(){
     buildCalendar();
     pills('offers',['Einzelfahrlektion – CHF 87','5er-Abo Jubiläumsaktion – CHF 345','10er-Abo – CHF 800','VKU – CHF 139','Motorradgrundkurs – CHF 540'].map(function(t){return [t,t]}),'offer');
+    var isL=/^(Einzel|5er|10er)/.test(st.offer);
+    ['firstL','first','firstNote'].forEach(function(i){$(i).style.display=isL?'':'none'});
+    if(isL){
+      pills('first',[['ja','Ja, erste Buchung'],['nein','Nein, ich war schon bei Peter']],'first');
+      var pr={E:87,F:345,Z:800},base=/^Einzel/.test(st.offer)?87:(/^5er/.test(st.offer)?345:800);
+      $('firstNote').textContent=st.first==='ja'?('Beim ersten Mal kommt die obligatorische Versicherung von CHF 100 dazu. Total zu bezahlen: CHF '+(base+100)+'.'):'Die Versicherung hast du schon bezahlt, es kommt nichts dazu.';
+    }
     pills('times',['Flexibel','Morgens','Mittags','Nachmittags','Abends'].map(function(t){return [t,t]}),'time');
     var pay=$('pay'),wa='Hallo Peter, ich interessiere mich für den Motorradgrundkurs. Welche Termine gibt es?';
     if(st.sel){
@@ -887,7 +896,9 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:
   }
   function val(id){return $(id).value.trim()}
   function updateSend(){
-    var t='Hallo Peter, ich möchte reservieren: '+st.offer+'. Name: '+val('f-name')+'. Tageszeit: '+st.time
+    var isL=/^(Einzel|5er|10er)/.test(st.offer),base=/^Einzel/.test(st.offer)?87:(/^5er/.test(st.offer)?345:800);
+    var ins=isL?(st.first==='ja'?'. Erste Buchung: Versicherung CHF 100 kommt dazu, Total CHF '+(base+100):'. Versicherung bereits bezahlt'):'';
+    var t='Hallo Peter, ich möchte reservieren: '+st.offer+ins+'. Name: '+val('f-name')+'. Tageszeit: '+st.time
       +(val('f-date')?'. Wunschtermin: '+val('f-date'):'')+(val('f-phone')?'. Handy: '+val('f-phone'):'')+(val('f-msg')?'. '+val('f-msg'):'');
     $('send').href=WA+encodeURIComponent(t);
   }
