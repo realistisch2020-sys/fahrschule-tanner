@@ -439,6 +439,16 @@ header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:
 #unterwegs .drive cite{margin-top:clamp(22px,4vh,36px);padding-top:18px;border-top:1.5px solid rgba(235,184,144,.45);display:inline-block}
 #unterwegs .drive .car{max-width:600px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.45)}
 @media(min-width:900px){#unterwegs .drive{grid-template-columns:1fr 1fr}#unterwegs .drive .car{justify-self:center}}
+
+/* VKU-Sticker: schräger, weiter weg vom L, mehr Aufmerksamkeit */
+.sticker{top:64px!important;right:10px!important;padding:14px 20px!important;border:2px solid #fff3e4;animation:wob2 2.8s ease-in-out infinite!important}
+.sticker b{font-size:24px!important;font-weight:600!important}
+.sticker small{font-size:12px!important;font-weight:600;opacity:1!important}
+.sticker::after{content:"";position:absolute;inset:-6px;border-radius:24px;border:2px solid rgba(235,184,144,.9);animation:ping 2.2s ease-out infinite;pointer-events:none}
+@keyframes wob2{0%,100%{transform:rotate(-12deg) scale(1);box-shadow:0 0 0 0 rgba(235,184,144,.55),0 16px 30px -12px rgba(0,0,0,.7)}50%{transform:rotate(-6deg) scale(1.08);box-shadow:0 0 34px 6px rgba(235,184,144,.55),0 16px 30px -12px rgba(0,0,0,.7)}}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@media(min-width:900px){.sticker{top:auto!important;bottom:70px!important;right:auto!important;left:4vw!important;padding:18px 28px!important}.sticker b{font-size:32px!important}}
+@media(prefers-reduced-motion:reduce){.sticker,.sticker::after{animation:none!important}}
 </style>
 </head>
 <body>
