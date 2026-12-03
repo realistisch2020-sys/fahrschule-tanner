@@ -212,6 +212,18 @@ main,header,footer{position:relative;z-index:1}header{position:sticky}
 .peter .photo{max-width:340px}
 .photo{overflow:visible!important}.badge{left:12px;bottom:-16px}
 .hero .grid{align-items:center}
+
+/* VKU-Hinweis: auffällig, bewegt, wechselt die Farbe */
+.badge{display:flex!important;align-items:center;gap:14px;text-decoration:none;left:auto!important;right:-8px!important;bottom:-24px!important;padding:14px 22px 14px 16px!important;border-radius:20px!important;font-size:24px!important;animation:vkuCol 3s ease-in-out infinite,vkuWob 3.2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(235,184,144,.6)}
+.badge .ico{width:46px;height:46px;margin:0;color:currentColor;filter:none;animation:ringI 1.6s ease-in-out infinite;transform-origin:50% 10%}
+.badge small{font-size:12px!important;font-weight:700}
+.badge::after{content:"";position:absolute;inset:-6px;border-radius:26px;border:2px solid var(--sun);animation:ping2 2.2s ease-out infinite;pointer-events:none}
+@keyframes vkuCol{0%,100%{background:linear-gradient(135deg,#ebb890,#d49970);color:#0a0d10}50%{background:#fff3e4;color:#8a4a1e}}
+@keyframes vkuWob{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(-2deg) scale(1.07)}}
+@keyframes ringI{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(0)}}
+@keyframes ping2{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.badge,.badge .ico,.badge::after{animation:none!important}}
+header .wrap{justify-content:flex-end;gap:30px}
 </style>
 </head>
 <body>
@@ -229,12 +241,12 @@ main,header,footer{position:relative;z-index:1}header{position:sticky}
 <symbol id="i-screen" viewBox="0 0 48 48"><path d="M6 10h36v24H6zM16 42h16M24 34v8"/></symbol>
 <symbol id="i-flag" viewBox="0 0 48 48"><path d="M12 6v38M12 8h26l-5 8 5 8H12"/></symbol>
 <symbol id="i-chat" viewBox="0 0 48 48"><path d="M6 8h36v26H22l-10 8v-8H6z"/><path d="M14 18h20M14 25h12"/></symbol>
-<symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44S10 30 10 19a14 14 0 0128 0c0 11-14 25-14 25z"/><circle cx="24" cy="19" r="5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="4"/><path d="M6 19h36M15 5v8M33 5v8M16 27h4M24 27h4M32 27h0M16 34h4M24 34h4"/></symbol><symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44S10 30 10 19a14 14 0 0128 0c0 11-14 25-14 25z"/><circle cx="24" cy="19" r="5"/></symbol>
 <symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/></symbol>
 </defs></svg>
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Fahrschule Tanner"><img src="../img/logo-nav-v3.png" alt="Fahrschule Tanner"></a>
+    <span></span>
     <nav><a href="#preise">Preise</a><a href="#weg">Weg zum Ausweis</a><a href="#peter">Fahrlehrer</a><a href="#kurse">VKU &amp; Motorrad</a><a href="#faq">Fragen</a></nav>
     <a class="btn" href="#anfrage">Termin sichern</a>
   </div>
@@ -249,7 +261,7 @@ main,header,footer{position:relative;z-index:1}header{position:sticky}
       <p class="lead">Persönliche Fahrausbildung in Uzwil und der Ostschweiz. Ein Fahrlehrer begleitet dich von der ersten Lektion bis zur Prüfung, klar, ruhig und ehrlich.</p>
       <div class="row"><a class="btn" href="#anfrage">Termin sichern →</a><a class="btn ghost" href="#preise">Preise ansehen</a></div><ul class="chips"><li><svg class="ico a-bob sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pin"/></svg>Uzwil &amp; Ostschweiz</li><li><svg class="ico a-turn sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-wheel"/></svg>Schalt &amp; Automat</li><li><svg class="ico a-tick sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-clock"/></svg>Gratis absagen bis 24 h</li></ul>
     </div>
-    <div class="photo fade"><img src="../img/auto-neu.jpg" alt="Schwarzes Fahrschulauto in der Ostschweiz"><div class="badge"><small>Nächster VKU</small>ab Januar 2027</div></div>
+    <div class="photo fade"><img src="../img/auto-neu.jpg" alt="Schwarzes Fahrschulauto in der Ostschweiz"><a class="badge" href="#vku"><svg class="ico a-tick2" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cal"/></svg><span><small>Nächster VKU</small>ab Januar 2027</span></a></div>
   </div>
   <svg class="road" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C200 20 400 120 600 60S1000 10 1200 70"/></svg><div class="ticker" aria-hidden="true"><div><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Dein Fahrlehrer in der Ostschweiz</span><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Dein Fahrlehrer in der Ostschweiz</span></div></div>
 </section>
