@@ -312,6 +312,19 @@ header .wrap{gap:12px}
 @keyframes rgPulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.regions i::after{animation:none}}
 .chips{margin-top:16px}
+
+.twb{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:8px 18px 8px 8px;border-radius:99px;text-decoration:none;font:500 16px var(--head);background:#0a0d10;color:#fff;border:1.5px solid var(--sun);transition:.25s}
+.twb img{width:32px;height:32px;border-radius:8px}.twb:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(235,184,144,.8)}
+.card.hot .twb{border-color:#0a0d10}
+.hint2{font-size:14px!important;opacity:.8}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;display:none;gap:14px;align-items:center;padding:16px 20px;border-radius:20px;background:#12171b;border:1px solid var(--sun);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.ck.show{display:flex}.ck p{font-size:15px;flex:1}.ck a{color:var(--sun)}
+.ck button{background:var(--sun);color:#0a0d10;border:0;border-radius:99px;padding:10px 18px;font:500 16px var(--head);cursor:pointer}
+dialog{max-width:640px;width:calc(100% - 32px);max-height:86vh;overflow:auto;border:1px solid var(--sun);border-radius:var(--r);padding:32px;background:#12171b;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{font-size:34px;margin-bottom:14px;background:none;color:var(--ink)}dialog h3{font-size:19px;margin:16px 0 4px;color:var(--sun)}dialog p{color:var(--ink2);font-size:16px}dialog .btn{margin-top:22px}
+.card .big{white-space:nowrap;font-size:clamp(34px,3.6vw,50px)}.twb{white-space:nowrap;font-size:15px;padding-right:14px}.twb span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -361,12 +374,12 @@ header .wrap{gap:12px}
     <h2 class="fade">Transparent<br>Ohne Überraschungen</h2>
     <p class="lead fade">Alles vorab klar. Du bezahlst bequem per TWINT oder in der ersten Fahrstunde bar.</p>
     <div class="cards">
-      <article class="card must fade"><svg class="ico a-pulse" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-shield"/></svg><span class="tag">Obligatorisch</span><div class="big">CHF 100</div><p><strong>Versicherung, einmalig.</strong> Du bezahlst sie nur beim ersten Mal, vor der ersten Fahrstunde oder dem ersten Abo. Danach entfällt sie.</p></article>
-      <article class="card hot fade"><svg class="ico a-spin" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark"/></svg><span class="tag">Jubiläumsaktion</span><div class="big">CHF 345<s>statt CHF 435</s></div><p><strong>Die ersten 5 Fahrlektionen.</strong> Pro Lektion CHF 69 statt CHF 87. Du sparst CHF 90.</p></article>
-      <article class="card fade"><svg class="ico a-turn" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-wheel"/></svg><span class="tag">Einzellektion</span><div class="big">CHF 87</div><p>Pro Fahrlektion (45 Minuten) in der Ostschweiz.</p></article>
-      <article class="card fade"><svg class="ico a-bob" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ticket"/></svg><span class="tag">10er-Abo</span><div class="big">CHF 800<s>statt CHF 870</s></div><p>10 Fahrlektionen à CHF 80. Du sparst CHF 70.</p></article>
+      <article class="card must fade"><svg class="ico a-pulse" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-shield"/></svg><span class="tag">Obligatorisch</span><div class="big">CHF 100</div><p><strong>Versicherung, einmalig.</strong> Du bezahlst sie nur beim ersten Mal, vor der ersten Fahrstunde oder dem ersten Abo. Danach entfällt sie.</p><p class="hint2">Wird beim ersten Mal automatisch zum Total dazugerechnet.</p></article>
+      <article class="card hot fade"><svg class="ico a-spin" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark"/></svg><span class="tag">Jubiläumsaktion</span><div class="big">CHF 345<s>statt CHF 435</s></div><p><strong>Die ersten 5 Fahrlektionen.</strong> Pro Lektion CHF 69 statt CHF 87. Du sparst CHF 90.</p><a class="twb" href="#anfrage" data-offer="5er-Abo Jubiläumsaktion – CHF 345"><img src="../img/twint.png" alt="TWINT"><span>TWINT bezahlen</span></a></article>
+      <article class="card fade"><svg class="ico a-turn" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-wheel"/></svg><span class="tag">Einzellektion</span><div class="big">CHF 87</div><p>Pro Fahrlektion (45 Minuten) in der Ostschweiz.</p><a class="twb" href="#anfrage" data-offer="Einzelfahrlektion – CHF 87"><img src="../img/twint.png" alt="TWINT"><span>TWINT bezahlen</span></a></article>
+      <article class="card fade"><svg class="ico a-bob" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ticket"/></svg><span class="tag">10er-Abo</span><div class="big">CHF 800<s>statt CHF 870</s></div><p>10 Fahrlektionen à CHF 80. Du sparst CHF 70.</p><a class="twb" href="#anfrage" data-offer="10er-Abo – CHF 800"><img src="../img/twint.png" alt="TWINT"><span>TWINT bezahlen</span></a></article>
     </div>
-    <p class="note">Dazu kommen Gebühren beim Strassenverkehrsamt St. Gallen (Stand Oktober 2026, ohne Gewähr): Gesuch um Lernfahrausweis CHF 30, Theorieprüfung CHF 30, praktische Prüfung Auto (B) CHF 150, Motorrad A / A1 ebenfalls CHF 150. Nothelferkurs und Sehtest kosten je nach Anbieter unterschiedlich.</p>
+    <p class="note" style="margin-top:26px">Alle Preise in Schweizer Franken. Fahrstunden und Abos bezahlst du im Voraus per TWINT oder in der ersten Fahrstunde bar. Den TWINT-Link schickt dir Peter auf Anfrage per WhatsApp.</p><p class="note">Dazu kommen Gebühren beim Strassenverkehrsamt St. Gallen (Stand Oktober 2026, ohne Gewähr): Gesuch um Lernfahrausweis CHF 30, Theorieprüfung CHF 30, praktische Prüfung Auto (B) CHF 150, Motorrad A / A1 ebenfalls CHF 150. Nothelferkurs und Sehtest kosten je nach Anbieter unterschiedlich.</p>
   </div>
 </section>
 
@@ -464,10 +477,10 @@ header .wrap{gap:12px}
   <div class="wrap">
     <span class="eyebrow">Häufige Fragen</span>
     <h2 class="fade">Gut zu wissen</h2>
-    <details><summary>Wer darf mich auf Lernfahrten begleiten?</summary><p>Bei Lernfahrten der Kategorie B muss immer eine Begleitperson dabei sein. Sie muss mindestens 23 Jahre alt sein und seit mindestens drei Jahren den Führerausweis der Kategorie B besitzen.</p></details>
+    <details><summary>Wer darf mich auf Lernfahrten begleiten?</summary><p>Bei Lernfahrten der Kategorie B muss immer eine Begleitperson dabei sein. Sie muss mindestens 23 Jahre alt sein und seit mindestens drei Jahren den Führerausweis der Kategorie B besitzen. Quelle: <a href="https://www.sg.ch/news/sgch_kantonspolizei/2021/02/kapo-ratgeber--lernfahrten.html" target="_blank" rel="noopener">Kantonspolizei St. Gallen</a></p></details>
     <details><summary>Brauche ich einen Nothelferkurs?</summary><p>Ja, für den ersten Lernfahrausweis der Kategorien A, A1, B oder B1. Wer schon einen Führerausweis dieser Kategorien hat, ist befreit.</p></details>
-    <details><summary>Muss ich mich für die Theorieprüfung anmelden?</summary><p>Nein. Im Kanton St. Gallen gilt das «open door»-Prinzip. Du kommst ohne Voranmeldung zu den Prüfungszeiten und bringst deine Zulassungskarte mit.</p></details>
-    <details><summary>Was ändert sich 2027 beim VKU?</summary><p>Ab 1. Januar 2027 ist der VKU Pflicht, bevor du dich zur Theorieprüfung anmelden darfst. Wer die Theorie bis Ende Dezember 2026 besteht, ist von den Änderungen nicht betroffen.</p></details>
+    <details><summary>Muss ich mich für die Theorieprüfung anmelden?</summary><p>Nein. Im Kanton St. Gallen gilt das «open door»-Prinzip. Du kommst ohne Voranmeldung zu den Prüfungszeiten und bringst deine Zulassungskarte mit. <a href="https://www.sg.ch/verkehr/strassenverkehr/pruefungstermine0/termindisposition-fuehrerpruefung.html" target="_blank" rel="noopener">Prüfungszeiten</a></p></details>
+    <details><summary>Was ändert sich 2027 beim VKU?</summary><p>Ab 1. Januar 2027 ist der VKU Pflicht, bevor du dich zur Theorieprüfung anmelden darfst. Wer die Theorie bis Ende Dezember 2026 besteht, ist von den Änderungen nicht betroffen. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung/neuerungen-fahrausbildung-2027.html" target="_blank" rel="noopener">Details beim Kanton</a></p></details>
     <details><summary>Schalt- oder Automatikfahrzeug?</summary><p>Beides ist möglich. Sag Peter bei der Anfrage, womit du fahren möchtest.</p></details>
     <details><summary>Was gilt, wenn ich eine Fahrstunde absagen muss?</summary><p>Bis 24 Stunden vorher kannst du kostenlos absagen oder verschieben. Bei späterer Absage oder wenn du nicht erscheinst, wird die Lektion verrechnet. Schreib Peter einfach auf WhatsApp.</p></details>
     <details><summary>Wie bezahle ich?</summary><p>Bequem per TWINT, den Zahlungslink schickt dir Peter auf Anfrage per WhatsApp. Fahrstunden und Abos bezahlst du im Voraus oder in der ersten Fahrstunde bar. Kurse (VKU, Motorrad) bezahlst du im Voraus.</p></details>
@@ -500,7 +513,26 @@ header .wrap{gap:12px}
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© Fahrschule Tanner · Entwurf 2, nicht öffentlich</span><span><a href="mailto:tannerdrive@bluewin.ch">tannerdrive@bluewin.ch</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Fahrschule Tanner · Uzwil und Ostschweiz · Peter Tanner, Brübach 13, 9245 Sonnental</span><span class="fl"><a href="#" data-dlg="impressum">Impressum</a><a href="#" data-dlg="datenschutz">Datenschutz</a><a href="#preise">Preise</a><a href="#faq">Fragen</a><a href="#kontakt">Kontakt</a></span></div></footer>
+
+<div class="ck" id="ck" role="region" aria-label="Hinweis zu Cookies"><p>Diese Seite verwendet keine Cookies und kein Tracking. <a href="#" data-dlg="datenschutz">Mehr im Datenschutz</a></p><button type="button" id="ckOk">Verstanden</button></div>
+
+<dialog id="impressum"><h2>Impressum</h2>
+<h3>Betreiber</h3><p>Fahrschule Tanner<br>Peter Tanner, Fahrlehrer<br>Brübach 13<br>9245 Sonnental</p>
+<h3>Kontakt</h3><p>Telefon und WhatsApp: +41 78 659 45 45<br>E-Mail: tannerdrive@bluewin.ch</p>
+<h3>Haftungsausschluss</h3><p>Die Angaben auf dieser Seite wurden sorgfältig zusammengestellt. Für Richtigkeit und Aktualität, vor allem bei Angaben und Gebühren des Strassenverkehrsamts, wird keine Gewähr übernommen. Massgebend sind die Informationen des Strassenverkehrs- und Schifffahrtsamts des Kantons St. Gallen. Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.</p>
+<button class="btn" data-close>Schliessen</button></dialog>
+<dialog id="datenschutz"><h2>Datenschutz</h2>
+<h3>Verantwortlich</h3><p>Peter Tanner, Fahrschule Tanner, Brübach 13, 9245 Sonnental. Kontakt: tannerdrive@bluewin.ch</p>
+<h3>Was beim Besuch passiert</h3><p>Beim Aufruf dieser Seite verarbeitet der Hosting-Anbieter technisch notwendige Daten wie IP-Adresse, Zeitpunkt und Browsertyp. Diese Seite setzt keine Cookies, kein Tracking und keine Analyse-Werkzeuge ein. Die Schriften werden von dieser Seite selbst ausgeliefert und nicht von Google geladen.</p>
+<h3>Cookies</h3><p>Diese Seite verwendet keine Cookies. Wenn du den Hinweis am unteren Rand mit «Verstanden» schliesst, merkt sich dein Browser das im lokalen Speicher, damit der Hinweis nicht bei jedem Besuch erscheint. Es werden keine Daten an uns oder Dritte übermittelt. Du kannst diesen Eintrag jederzeit in deinen Browser-Einstellungen löschen.</p>
+<h3>Reservierung und Kontakt</h3><p>Das Formular speichert nichts auf dieser Seite. Mit dem Absenden öffnet sich WhatsApp mit deiner vorbereiteten Nachricht. Erst wenn du sie in WhatsApp abschickst, erhält Peter deine Angaben (Name, Telefonnummer, Wunschtermin, Nachricht). Dabei gelten die Datenschutzbestimmungen von WhatsApp. Peter verwendet deine Angaben nur, um deine Anfrage zu beantworten und die Fahrstunden zu organisieren.</p>
+<h3>Bezahlung</h3><p>Zahlungen laufen über TWINT. Den Zahlungslink schickt dir Peter per WhatsApp. Diese Seite verarbeitet keine Zahlungsdaten.</p>
+<h3>Externe Links</h3><p>Diese Seite verlinkt auf Seiten des Kantons St. Gallen, von ch.ch und auf WhatsApp. Für deren Datenbearbeitung sind die jeweiligen Betreiber verantwortlich.</p>
+<h3>Deine Rechte</h3><p>Du kannst jederzeit Auskunft über deine Daten verlangen sowie deren Berichtigung oder Löschung. Schreib dazu an tannerdrive@bluewin.ch.</p>
+<p style="opacity:.7;font-size:14px">Stand: November 2026. Hosting-Angaben werden mit dem Start der Seite ergänzt.</p>
+<button class="btn" data-close>Schliessen</button></dialog>
+
 
 <script>
 (function(){
@@ -564,6 +596,14 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
 (function(){var b=document.getElementById('bg'),m=document.getElementById('pm');if(!b)return;
 function t(o){m.hidden=!o;b.setAttribute('aria-expanded',o)}
 b.addEventListener('click',function(){t(m.hidden)});m.addEventListener('click',function(e){if(e.target.tagName==='A')t(false)});})();
+
+(function(){
+document.querySelectorAll('[data-dlg]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById(a.getAttribute('data-dlg'));if(d&&d.showModal)d.showModal()})});
+document.querySelectorAll('dialog [data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});
+var ck=document.getElementById('ck'),ok=document.getElementById('ckOk');try{if(!localStorage.getItem('ck-ok'))ck.classList.add('show')}catch(e){ck.classList.add('show')}
+ok.addEventListener('click',function(){ck.classList.remove('show');try{localStorage.setItem('ck-ok','1')}catch(e){}});
+document.querySelectorAll('.twb').forEach(function(a){a.addEventListener('click',function(){window.__pick=a.getAttribute('data-offer');var btns=document.querySelectorAll('#offers button');btns.forEach(function(b){if(b.textContent===window.__pick)b.click()})})});
+})();
 </script>
 </body>
 </html>
