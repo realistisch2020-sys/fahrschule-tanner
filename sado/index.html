@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fahrschule Sado – Beispiel-Entwurf</title>
+<meta name="description" content="Fahrschule Sado: Fahrstunden, VKU und Motorradgrundkurs in der Ostschweiz.">
+<style>
+@font-face{font-family:'Outfit';font-weight:300;src:url(../fonts/outfit-latin-300-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Outfit';font-weight:400;src:url(../fonts/outfit-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Outfit';font-weight:500;src:url(../fonts/outfit-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Mulish';font-weight:400;src:url(../fonts/mulish-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Mulish';font-weight:600;src:url(../fonts/mulish-latin-600-normal.woff2) format('woff2');font-display:swap}
+:root{--bg:#f3eee4;--card:#fffdf8;--ink:#0f2a24;--ink2:#41564f;--pine:#143d33;--coral:#ff5a36;--sun:#ffc94d;--line:rgba(15,42,36,.14);--r:26px;--pad:clamp(20px,5vw,72px);--head:'Outfit',system-ui,sans-serif;--body:'Mulish',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.02;letter-spacing:-.025em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(64px,10vw,120px) 0}
+.eyebrow{font:600 12px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--coral);margin-bottom:16px;display:block}
+h2{font-size:clamp(36px,6vw,72px);margin-bottom:20px}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--ink2);max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 18px var(--head);padding:16px 28px;border-radius:99px;background:var(--coral);color:#fff;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(255,90,54,.7)}
+.btn.dark{background:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(243,238,228,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font:500 26px var(--head);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--coral);color:#fff;font-style:normal;font-size:20px;transform:rotate(-8deg)}
+nav{display:none;gap:26px;font:500 16px var(--head)}
+nav a{text-decoration:none;color:var(--ink2)}nav a:hover{color:var(--coral)}
+@media(min-width:960px){nav{display:flex}}
+header .btn{padding:10px 20px;font-size:16px}
+/* Hero */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .grid{display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.hero .grid{grid-template-columns:1.25fr 1fr}}
+.hero h1{font-size:clamp(46px,7.2vw,96px);margin-bottom:26px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4;background:var(--pine)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:-10px;bottom:22px;background:var(--sun);color:var(--ink);border-radius:18px;padding:14px 20px;font:500 20px/1.15 var(--head);transform:rotate(-5deg);box-shadow:0 18px 30px -14px rgba(0,0,0,.5)}
+.badge small{display:block;font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase}
+.ticker{overflow:hidden;background:var(--pine);color:#fff;padding:16px 0;margin-top:clamp(50px,8vw,90px)}
+.ticker div{display:flex;gap:46px;white-space:nowrap;width:max-content;animation:mv 28s linear infinite;font:400 20px var(--head)}
+.ticker span::after{content:"✦";color:var(--sun);margin-left:46px}
+@keyframes mv{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+/* Preise */
+.cards{display:grid;gap:18px;margin-top:40px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.cards{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:8px}
+.card .tag{align-self:flex-start;font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:var(--bg)}
+.card .big{font:500 clamp(40px,5vw,56px)/1 var(--head);letter-spacing:-.03em}
+.card .big s{font-size:.42em;color:var(--ink2);text-decoration-thickness:1.5px;display:block;margin-top:6px}
+.card p{color:var(--ink2);font-size:16px;flex:1}
+.card.hot{background:var(--coral);color:#fff;border:0;transform:rotate(-1.2deg);box-shadow:0 26px 50px -24px rgba(255,90,54,.9)}
+.card.hot p{color:#fff}.card.hot .tag{background:#fff;color:var(--coral)}.card.hot .big s{color:#fff}
+.card.must{background:var(--pine);color:#fff;border:0}.card.must p{color:#cfe0da}.card.must .tag{background:var(--sun);color:var(--ink)}
+.note{margin-top:22px;color:var(--ink2);font-size:15px;max-width:48em}
+/* Angebote */
+.band{background:var(--pine);color:#fff;border-radius:var(--r) var(--r) 0 0}
+.band .lead,.band .eyebrow{color:#cfe0da}.band .eyebrow{color:var(--sun)}
+.offers{display:grid;gap:18px;margin-top:40px}
+@media(min-width:900px){.offers{grid-template-columns:repeat(3,1fr)}}
+.offer{border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:12px}
+.offer h3{font-size:34px}.offer .p{font:500 38px var(--head);color:var(--sun)}
+.offer p{color:#cfe0da;flex:1}
+.offer a{color:#fff;font:500 17px var(--head)}
+/* Weg */
+.steps{list-style:none;margin-top:40px;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.steps b{font:400 40px var(--head);color:var(--coral)}
+.steps h3{font-size:28px;margin-bottom:6px}.steps p{color:var(--ink2)}
+.steps a{font-weight:600;color:var(--pine)}
+.alert{background:var(--sun);border-radius:var(--r);padding:24px 28px;margin-top:34px}
+.alert b{font:500 22px var(--head);display:block;margin-bottom:6px}
+/* Peter */
+.peter .grid{display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.peter .grid{grid-template-columns:.9fr 1.1fr}}
+.peter .photo{aspect-ratio:4/5}
+.traits{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.traits span{border:1.5px solid var(--ink);border-radius:99px;padding:8px 18px;font:500 17px var(--head)}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-top:30px}
+.rev .stars{color:var(--coral);font-size:26px;letter-spacing:4px}
+.rev ul{margin:12px 0 0 20px;color:var(--ink2)}
+.rev small{display:block;margin-top:12px;color:var(--ink2)}
+/* Kurse */
+.two{display:grid;gap:18px;margin-top:40px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px}
+.box h3{font-size:34px;margin-bottom:14px}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px}
+.box dt{color:var(--ink2)}.box dd{font-weight:600;text-align:right}
+.box ul{margin-left:20px;color:var(--ink2)}
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font:500 24px var(--head);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--coral);font-size:30px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:var(--ink2);max-width:46em}
+/* Formular */
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,4vw,44px);margin-top:36px;display:grid;gap:22px}
+.form label,.form .lab{font:600 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills button{font:500 17px var(--head);padding:11px 18px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.pills button.on{background:var(--ink);color:#fff}
+.form input,.form textarea{width:100%;font:17px var(--body);padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.form .cols{display:grid;gap:18px}
+@media(min-width:760px){.form .cols{grid-template-columns:1fr 1fr}}
+.hint{color:var(--ink2);font-size:15px}
+.err{color:#b3261e;min-height:22px;font-size:15px}
+/* Kontakt + Footer */
+.contact{background:var(--ink);color:#fff;border-radius:var(--r) var(--r) 0 0}
+.contact h2{color:#fff}.contact .lead{color:#cfe0da}
+.contact .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.contact .btn.ghost{color:#fff;border-color:#fff}
+footer{background:var(--ink);color:#9fb5ad;padding:0 0 40px;font-size:14px}
+footer .wrap{border-top:1px solid rgba(255,255,255,.14);padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:#cfe0da}
+.fade{opacity:0;transform:translateY(22px);transition:.8s}.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Fahrschule Sado"><i>S</i>Sado</a>
+    <nav><a href="#preise">Preise</a><a href="#weg">Weg zum Ausweis</a><a href="#peter">Fahrlehrer</a><a href="#kurse">VKU &amp; Motorrad</a><a href="#faq">Fragen</a></nav>
+    <a class="btn" href="#anfrage">Termin sichern</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">Fahrschule Sado · Ostschweiz</span>
+      <h1>Dein Ausweis. <em>Dein Tempo.</em></h1>
+      <p class="lead">Persönliche Fahrausbildung in Uzwil und der Ostschweiz. Ein Fahrlehrer begleitet dich von der ersten Lektion bis zur Prüfung, klar, ruhig und ehrlich.</p>
+      <div class="row"><a class="btn" href="#anfrage">Termin sichern →</a><a class="btn ghost" href="#preise">Preise ansehen</a></div>
+    </div>
+    <div class="photo fade"><img src="../img/auto-neu.jpg" alt="Schwarzes Fahrschulauto in der Ostschweiz"><div class="badge"><small>Nächster VKU</small>ab Januar 2027</div></div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Dein Fahrlehrer in der Ostschweiz</span><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Dein Fahrlehrer in der Ostschweiz</span></div></div>
+</section>
+
+<section id="preise">
+  <div class="wrap">
+    <span class="eyebrow">Preise</span>
+    <h2 class="fade">Transparent.<br>Ohne Überraschungen.</h2>
+    <p class="lead fade">Alles vorab klar. Du bezahlst bequem per TWINT oder in der ersten Fahrstunde bar.</p>
+    <div class="cards">
+      <article class="card must fade"><span class="tag">Obligatorisch</span><div class="big">CHF 100</div><p><strong>Versicherung, einmalig.</strong> Du bezahlst sie nur beim ersten Mal, vor der ersten Fahrstunde oder dem ersten Abo. Danach entfällt sie.</p></article>
+      <article class="card hot fade"><span class="tag">Jubiläumsaktion</span><div class="big">CHF 345<s>statt CHF 435</s></div><p><strong>Die ersten 5 Fahrlektionen.</strong> Pro Lektion CHF 69 statt CHF 87. Du sparst CHF 90.</p></article>
+      <article class="card fade"><span class="tag">Einzellektion</span><div class="big">CHF 87</div><p>Pro Fahrlektion (45 Minuten) in der Ostschweiz.</p></article>
+      <article class="card fade"><span class="tag">10er-Abo</span><div class="big">CHF 800<s>statt CHF 870</s></div><p>10 Fahrlektionen à CHF 80. Du sparst CHF 70.</p></article>
+    </div>
+    <p class="note">Dazu kommen Gebühren beim Strassenverkehrsamt St. Gallen (Stand Oktober 2026, ohne Gewähr): Gesuch um Lernfahrausweis CHF 30, Theorieprüfung CHF 30, praktische Prüfung Auto (B) CHF 150, Motorrad A / A1 ebenfalls CHF 150. Nothelferkurs und Sehtest kosten je nach Anbieter unterschiedlich.</p>
+  </div>
+</section>
+
+<section class="band" id="angebote">
+  <div class="wrap">
+    <span class="eyebrow">Angebote</span>
+    <h2 class="fade">Dein Einstieg nach Mass</h2>
+    <p class="lead fade">Auto, VKU und Motorradgrundkurs aus einer Hand. Du lernst dort, wo du später selbst unterwegs bist.</p>
+    <div class="offers">
+      <article class="offer fade"><h3>Fahrstunden</h3><div class="p">ab CHF 69</div><p>Auto mit Schaltung oder Automatik, ganz nach Wunsch. CHF 69 pro Lektion gilt nur für die ersten 5 Fahrstunden der Jubiläumsaktion. Danach CHF 87, im 10er-Abo CHF 80.</p><a href="#preise">Zu den Preisen →</a></article>
+      <article class="offer fade"><h3>VKU</h3><div class="p">CHF 139</div><p>4 Kurstage à 2 Stunden, die du komplett besuchst. Nächster Kurs ab Januar 2027.</p><a href="#vku">Zum VKU →</a></article>
+      <article class="offer fade"><h3>Motorrad</h3><div class="p">CHF 540</div><p>Grundkurs für Kategorie A, A1 und A35kW. Wähle deinen Starttermin.</p><a href="#motorrad">Zum Motorradkurs →</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="weg">
+  <div class="wrap">
+    <span class="eyebrow">Dein Weg</span>
+    <h2 class="fade">Zum Fahrausweis</h2>
+    <p class="lead fade">Das brauchst du für den Auto-Fahrausweis (Kategorie B) im Kanton St. Gallen, in der richtigen Reihenfolge.</p>
+    <div class="alert fade"><b>Neu ab 1. Januar 2027</b>Der VKU besteht dann aus 4 Kurstagen à 2 Stunden. Er ist Pflicht, bevor du dich zur Theorieprüfung anmelden darfst. Die Theorieprüfung hat neu 55 statt 50 Fragen. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung/neuerungen-fahrausbildung-2027.html" target="_blank" rel="noopener">Alle Details beim Strassenverkehrsamt</a></div>
+    <ol class="steps">
+      <li class="fade"><b>01</b><div><h3>Nothelferkurs</h3><p>Für den ersten Lernfahrausweis brauchst du eine Bescheinigung. Sie gilt nach dem Kurs sechs Jahre. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/nothelferkurs.html" target="_blank" rel="noopener">Infos</a></p></div></li>
+      <li class="fade"><b>02</b><div><h3>Sehtest</h3><p>Bei einer anerkannten Optikerin, einem Optiker oder bei der Augenärztin. Das Ergebnis gilt zwei Jahre.</p></div></li>
+      <li class="fade"><b>03</b><div><h3>Gesuch einreichen</h3><p>Persönlich beim Einwohneramt deiner Wohngemeinde oder beim Strassenverkehrsamt in St. Gallen. Frühestens einen Monat vor dem Mindestalter. Per E-Mail geht es nicht. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/lernfahrausweis.html" target="_blank" rel="noopener">Zum Lernfahrausweis</a></p></div></li>
+      <li class="fade"><b>04</b><div><h3>VKU bei uns</h3><p>4 Kurstage à 2 Stunden, CHF 139. Nächster Kurs ab Januar 2027. <a href="#vku">Zum VKU</a></p></div></li>
+      <li class="fade"><b>05</b><div><h3>Theorieprüfung</h3><p>Ohne Termin: Du kommst mit deiner Zulassungskarte zu den Prüfungszeiten vorbei. Mit bestandener Prüfung erhältst du automatisch den Lernfahrausweis. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung.html" target="_blank" rel="noopener">Prüfungszeiten</a></p></div></li>
+      <li class="fade"><b>06</b><div><h3>Fahrstunden und Prüfung</h3><p>Dein Fahrlehrer bereitet dich auf die praktische Prüfung vor. Die Anmeldung kann über die Fahrschule laufen. <a href="#preise">Fahrstunden und Abos</a></p></div></li>
+    </ol>
+    <p class="note">Alle Angaben ohne Gewähr, Stand Ende November 2026. Massgebend sind die aktuellen Informationen des Strassenverkehrs- und Schifffahrtsamts des Kantons St. Gallen. Strassenverkehrsamt: <a href="tel:+41582292222">058 229 22 22</a></p>
+  </div>
+</section>
+
+<section class="peter" id="peter" style="padding-top:0">
+  <div class="wrap grid">
+    <div class="photo fade"><img src="../img/peter-neu.jpg" alt="Peter Tanner, Fahrlehrer"></div>
+    <div>
+      <span class="eyebrow">Dein Fahrlehrer</span>
+      <h2 class="fade">Peter Tanner</h2>
+      <p class="lead fade">Fahrlehrer aus Uzwil. Klar im Ton, ruhig im Auto, ehrlich in der Rückmeldung. Du weisst immer, woran du bist. Volle Aufmerksamkeit statt Massenabfertigung.</p>
+      <div class="traits fade"><span>Direkt</span><span>Entspannt</span><span>Modern</span><span>Mit Humor</span></div>
+      <div class="rev fade"><div class="stars" aria-hidden="true">★★★★★</div><strong>Das loben Fahrschüler besonders</strong><ul><li>Viel Geduld</li><li>Humor und gute Stimmung im Auto</li><li>Sichere Vorbereitung auf die Prüfung</li><li>Faire Preise ohne Überraschungen</li></ul><small>Zusammengefasst aus Bewertungen von Fahrschülern. Sie geben die Meinung einzelner Personen wieder.</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="kurse" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Kurse</span>
+    <h2 class="fade">VKU und Motorrad</h2>
+    <div class="two">
+      <article class="box fade" id="vku"><h3>VKU in 4 Kurstagen</h3>
+        <dl><dt>Preis</dt><dd>CHF 139</dd><dt>Umfang</dt><dd>4 × 2 Stunden</dd><dt>Nächster Kurs</dt><dd>ab Januar 2027</dd><dt>Kurszeiten</dt><dd>nach der Anmeldung</dd></dl>
+        <p class="note">Der VKU muss immer vollständig besucht werden. Die Anmeldung ist gültig, sobald die Zahlung eingegangen ist.</p>
+        <p style="margin-top:18px"><a class="btn dark" href="#anfrage">VKU reservieren</a></p></article>
+      <article class="box fade" id="motorrad"><h3>Motorradgrundkurs</h3>
+        <dl><dt>Preis</dt><dd>CHF 540</dd><dt>Kategorien</dt><dd>A, A1, A35kW</dd></dl>
+        <p class="note" style="margin-bottom:8px">Mindestausrüstung laut Strassenverkehrsamt St. Gallen. Fehlt sie, kann die Prüfung nicht gefahren werden:</p>
+        <ul><li>Geprüfter Schutzhelm</li><li>Motorradhandschuhe</li><li>Motorradjacke oder Jacke mit langen Ärmeln</li><li>Motorradhose oder lange Hose</li><li>Motorradstiefel oder feste, geschlossene Schuhe</li></ul>
+        <p style="margin-top:18px"><a class="btn dark" href="#anfrage">Starttermin anfragen</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Häufige Fragen</span>
+    <h2 class="fade">Gut zu wissen</h2>
+    <details><summary>Wer darf mich auf Lernfahrten begleiten?</summary><p>Bei Lernfahrten der Kategorie B muss immer eine Begleitperson dabei sein. Sie muss mindestens 23 Jahre alt sein und seit mindestens drei Jahren den Führerausweis der Kategorie B besitzen.</p></details>
+    <details><summary>Brauche ich einen Nothelferkurs?</summary><p>Ja, für den ersten Lernfahrausweis der Kategorien A, A1, B oder B1. Wer schon einen Führerausweis dieser Kategorien hat, ist befreit.</p></details>
+    <details><summary>Muss ich mich für die Theorieprüfung anmelden?</summary><p>Nein. Im Kanton St. Gallen gilt das «open door»-Prinzip. Du kommst ohne Voranmeldung zu den Prüfungszeiten und bringst deine Zulassungskarte mit.</p></details>
+    <details><summary>Was ändert sich 2027 beim VKU?</summary><p>Ab 1. Januar 2027 ist der VKU Pflicht, bevor du dich zur Theorieprüfung anmelden darfst. Wer die Theorie bis Ende Dezember 2026 besteht, ist von den Änderungen nicht betroffen.</p></details>
+    <details><summary>Schalt- oder Automatikfahrzeug?</summary><p>Beides ist möglich. Sag uns bei der Anfrage, womit du fahren möchtest.</p></details>
+    <details><summary>Was gilt, wenn ich eine Fahrstunde absagen muss?</summary><p>Bis 24 Stunden vorher kannst du kostenlos absagen oder verschieben. Bei späterer Absage oder wenn du nicht erscheinst, wird die Lektion verrechnet. Schreib uns einfach auf WhatsApp.</p></details>
+    <details><summary>Wie bezahle ich?</summary><p>Bequem per TWINT, den Zahlungslink schicken wir dir auf Anfrage per WhatsApp. Fahrstunden und Abos bezahlst du im Voraus oder in der ersten Fahrstunde bar. Kurse (VKU, Motorrad) bezahlst du im Voraus.</p></details>
+  </div>
+</section>
+
+<section id="anfrage" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Reservieren</span>
+    <h2 class="fade">In 3 Schritten zur Anfrage</h2>
+    <p class="lead">Angebot wählen, Angaben eintragen, per WhatsApp abschicken. Wir melden uns bei dir.</p>
+    <form class="form" id="f" onsubmit="return false">
+      <div><span class="lab">Angebot</span><div class="pills" id="offers"></div></div>
+      <div id="firstBox" hidden><span class="lab">Erste Buchung bei uns?</span><div class="pills" id="first"></div><p class="hint" id="firstNote"></p></div>
+      <div class="cols"><div><label for="n">Name *</label><input id="n" autocomplete="name"></div><div><label for="t">Handynummer</label><input id="t" type="tel" autocomplete="tel"></div></div>
+      <div class="cols"><div><label for="d">Wunschtermin</label><input id="d" placeholder="z. B. Dienstag nach 17 Uhr"></div><div><span class="lab">Tageszeit *</span><div class="pills" id="time"></div></div></div>
+      <div><label for="m">Nachricht</label><textarea id="m" rows="3"></textarea></div>
+      <div class="err" id="err" role="alert"></div>
+      <div><button class="btn" id="send" type="button">Anfrage per WhatsApp senden →</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" style="padding-bottom:70px">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--sun)">Kontakt</span>
+    <h2>Fahrschule Sado</h2>
+    <p class="lead">Dein Fahrlehrer in der Ostschweiz. Uzwil und Umgebung, Thurgau, St. Gallen.</p>
+    <div class="row"><a class="btn" href="https://wa.me/41786594545">WhatsApp</a><a class="btn ghost" href="mailto:tannerdrive@bluewin.ch">E-Mail</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© Fahrschule Sado · Beispiel-Entwurf, nicht öffentlich</span><span><a href="mailto:tannerdrive@bluewin.ch">tannerdrive@bluewin.ch</a></span></div></footer>
+
+<script>
+(function(){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.fade').forEach(function(e){io.observe(e)});
+var OFF=['Einzelfahrlektion – CHF 87','5er-Abo Jubiläumsaktion – CHF 345','10er-Abo – CHF 800','VKU – CHF 139','Motorradgrundkurs – CHF 540'];
+var TIME=['Morgens','Mittags','Abends','Flexibel'];
+var st={offer:'',time:'',first:''};
+function pills(id,list,key,cb){var el=document.getElementById(id);el.innerHTML='';list.forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v;if(st[key]===v)b.className='on';b.onclick=function(){st[key]=v;render();};el.appendChild(b)})}
+function needsFirst(){return /^(Einzel|5er|10er)/.test(st.offer)}
+function total(){var m=st.offer.match(/CHF (\d+)/);return m?+m[1]:0}
+function render(){pills('offers',OFF,'offer');pills('time',TIME,'time');
+ var fb=document.getElementById('firstBox');fb.hidden=!needsFirst();
+ if(needsFirst()){pills('first',['Ja, erste Buchung','Nein, ich war schon da'],'first');
+  document.getElementById('firstNote').textContent=st.first.indexOf('Ja')===0?'Beim ersten Mal kommt die obligatorische Versicherung von CHF 100 dazu. Total zu bezahlen: CHF '+(total()+100)+'.':''}}
+render();
+document.getElementById('send').onclick=function(){
+ var n=document.getElementById('n').value.trim(),err=document.getElementById('err');
+ if(!st.offer||!n||!st.time||(needsFirst()&&!st.first)){err.textContent='Bitte Angebot, Name, Tageszeit'+(needsFirst()?' und «Erste Buchung?»':'')+' auswählen bzw. eintragen.';return}
+ err.textContent='';
+ var t=['Hallo, ich möchte bei der Fahrschule Sado anfragen.','Angebot: '+st.offer];
+ if(needsFirst())t.push(st.first.indexOf('Ja')===0?'Erste Buchung: Versicherung CHF 100 kommt dazu, Total CHF '+(total()+100):'Versicherung bereits bezahlt');
+ t.push('Name: '+n);var tel=document.getElementById('t').value.trim();if(tel)t.push('Handy: '+tel);
+ var d=document.getElementById('d').value.trim();if(d)t.push('Wunschtermin: '+d);t.push('Tageszeit: '+st.time);
+ var m=document.getElementById('m').value.trim();if(m)t.push('Nachricht: '+m);
+ window.open('https://wa.me/41786594545?text='+encodeURIComponent(t.join('\n')),'_blank');
+};
+})();
+</script>
+</body>
+</html>
