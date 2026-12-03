@@ -231,6 +231,23 @@ header .wrap{justify-content:flex-end;gap:30px}
 .amt a:hover{background:var(--sun);color:#0a0d10;transform:translateY(-3px)}.amt a:hover span{color:#0a0d10;transform:translate(3px,-3px)}
 .steps p a{display:inline-flex;align-items:center;margin-top:12px;text-decoration:none;font:500 16px var(--head);padding:9px 18px;border-radius:99px;background:rgba(235,184,144,.12);border:1px solid var(--line);color:var(--sun);transition:.25s}
 .steps p a::after{content:"↗";margin-left:8px}.steps p a:hover{background:var(--sun);color:#0a0d10}
+
+.months{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:34px 0 22px}
+.month{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.month h3{font-size:28px;margin-bottom:14px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.dow{font-size:12px;color:var(--ink2);margin-bottom:6px}
+.day{height:40px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#6f6a63}
+button.day{cursor:pointer;width:100%;border-radius:10px;font:500 17px var(--head);border:1.5px solid var(--sun);background:rgba(235,184,144,.1);color:var(--sun);animation:dayPulse 2.6s ease-in-out infinite;transition:.2s}
+button.day:hover{background:rgba(235,184,144,.3)}
+button.day[aria-pressed="true"]{background:var(--sun);color:#0a0d10;animation:none}
+@keyframes dayPulse{0%,100%{box-shadow:0 0 0 0 rgba(235,184,144,.5)}50%{box-shadow:0 0 0 6px rgba(235,184,144,0)}}
+.selbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,40px);display:grid;gap:24px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.selbox .tt{font:500 clamp(26px,3.4vw,40px)/1.1 var(--head);margin:8px 0}
+.selcol{display:flex;flex-direction:column;gap:12px}
+.pay{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 24px 10px 12px;border-radius:99px;font:500 19px var(--head);background:#232a30;color:#7d776f;pointer-events:none;text-decoration:none}
+.pay.on{background:linear-gradient(135deg,#ebb890,#d49970);color:#0a0d10;pointer-events:auto;animation:vkuCol 3s ease-in-out infinite}
+.pay img{width:38px;height:38px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -345,7 +362,24 @@ header .wrap{justify-content:flex-end;gap:30px}
         <dl><dt>Preis</dt><dd>CHF 540</dd><dt>Kategorien</dt><dd>A, A1, A35kW</dd></dl>
         <p class="note" style="margin-bottom:8px">Mindestausrüstung laut Strassenverkehrsamt St. Gallen. Fehlt sie, kann die Prüfung nicht gefahren werden:</p>
         <ul><li>Geprüfter Schutzhelm</li><li>Motorradhandschuhe</li><li>Motorradjacke oder Jacke mit langen Ärmeln</li><li>Motorradhose oder lange Hose</li><li>Motorradstiefel oder feste, geschlossene Schuhe</li></ul>
-        <p style="margin-top:18px"><a class="btn dark" href="#anfrage">Starttermin anfragen</a></p></article>
+        <p style="margin-top:18px"><a class="btn dark" href="#kalender">Starttermin wählen</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="kalender" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Motorrad-Kalender</span>
+    <h2 class="fade">Dein Starttermin auf zwei Rädern</h2>
+    <p class="lead fade">Motorradgrundkurs für CHF 540, Kategorie A, A1 und A35kW. Tippe auf einen markierten Tag und bezahl direkt per TWINT. Die Termine sind noch Beispiele zum Ausprobieren.</p>
+    <div class="months fade" id="months"></div>
+    <div class="selbox fade">
+      <div><span class="lab" style="color:var(--ink2)">Dein gewählter Termin</span><div class="tt" id="selTitle">Noch kein Termin gewählt</div><div class="hint" id="selSub">Tippe oben auf einen markierten Tag.</div></div>
+      <div class="selcol">
+        <a class="pay" id="pay" href="#kalender"><img src="../img/twint.png" alt="TWINT"><span id="payLabel">Mit TWINT bezahlen</span></a>
+        <a class="btn ghost" id="waCourse" style="justify-content:center" href="https://wa.me/41786594545" target="_blank" rel="noopener">Lieber per WhatsApp anfragen</a>
+        <div class="hint">Der TWINT-Zahlungslink wird noch verbunden, das hier ist die Vorschau.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -424,6 +458,26 @@ document.getElementById('send').onclick=function(){
 window.addEventListener('mousemove',function(e){g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'});
 window.addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 document.querySelectorAll('.card,.offer,.box').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});})();
+
+(function(){
+var $=function(i){return document.getElementById(i)};var MN=['','Januar','Februar'];
+var COURSE={1:[16,30],2:[13,27]};var DEFS=[[1,'Januar 2027',31,4],[2,'Februar 2027',28,0]];var sel='';
+function build(){var host=$('months');host.innerHTML='';
+ DEFS.forEach(function(d){var mo=document.createElement('div');mo.className='month';
+  mo.innerHTML='<h3>'+d[1]+'</h3><div class="dow"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>';
+  var g=document.createElement('div');g.className='days';
+  for(var i=0;i<d[3];i++)g.appendChild(document.createElement('div'));
+  for(var n=1;n<=d[2];n++){
+   if(COURSE[d[0]].indexOf(n)>=0){var b=document.createElement('button');b.type='button';b.className='day';b.textContent=n;var key='2027-'+d[0]+'-'+n;
+    b.setAttribute('aria-label','Kursstart am '+n+'. '+MN[d[0]]+' 2027');b.setAttribute('aria-pressed',sel===key?'true':'false');
+    b.addEventListener('click',(function(k){return function(){sel=k;render()}})(key));g.appendChild(b);}
+   else{var x=document.createElement('div');x.className='day';x.textContent=n;g.appendChild(x)}}
+  mo.appendChild(g);host.appendChild(mo)})}
+function render(){build();var pay=$('pay'),wa='Hallo Peter, ich interessiere mich für den Motorradgrundkurs. Welche Termine gibt es?';
+ if(sel){var p=sel.split('-');$('selTitle').textContent='Samstag, '+p[2]+'. '+MN[+p[1]]+' '+p[0];$('selSub').textContent='Motorradgrundkurs · Kategorie A / A1 / A35kW · CHF 540';$('payLabel').textContent='Mit TWINT bezahlen · CHF 540';pay.className='pay on';wa='Hallo Peter, ich möchte mich für den Motorradgrundkurs am '+p[2]+'. '+MN[+p[1]]+' '+p[0]+' anmelden.'}
+ else{$('selTitle').textContent='Noch kein Termin gewählt';$('selSub').textContent='Tippe oben auf einen markierten Tag.';$('payLabel').textContent='Mit TWINT bezahlen';pay.className='pay'}
+ $('waCourse').href='https://wa.me/41786594545?text='+encodeURIComponent(wa)}
+render();})();
 </script>
 </body>
 </html>
