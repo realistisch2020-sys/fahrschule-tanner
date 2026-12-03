@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Fahrschule Sado – Beispiel-Entwurf</title>
-<meta name="description" content="Fahrschule Sado: Fahrstunden, VKU und Motorradgrundkurs in der Ostschweiz.">
+<title>Fahrschule Tanner – Entwurf 2</title>
+<meta name="description" content="Fahrschule Tanner: Fahrstunden, VKU und Motorradgrundkurs in der Ostschweiz.">
 <style>
 @font-face{font-family:'Outfit';font-weight:300;src:url(../fonts/outfit-latin-300-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Outfit';font-weight:400;src:url(../fonts/outfit-latin-400-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Outfit';font-weight:500;src:url(../fonts/outfit-latin-500-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Mulish';font-weight:400;src:url(../fonts/mulish-latin-400-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Mulish';font-weight:600;src:url(../fonts/mulish-latin-600-normal.woff2) format('woff2');font-display:swap}
-:root{--bg:#f3eee4;--card:#fffdf8;--ink:#0f2a24;--ink2:#41564f;--pine:#143d33;--coral:#ff5a36;--sun:#ffc94d;--line:rgba(15,42,36,.14);--r:26px;--pad:clamp(20px,5vw,72px);--head:'Outfit',system-ui,sans-serif;--body:'Mulish',system-ui,sans-serif}
+:root{--bg:#0a0d10;--card:#12171b;--ink:#f3ede6;--ink2:#b9aea2;--pine:#10151a;--coral:#d49970;--sun:#ebb890;--line:rgba(235,184,144,.2);--r:26px;--pad:clamp(20px,5vw,72px);--head:'Outfit',system-ui,sans-serif;--body:'Mulish',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
@@ -128,12 +128,32 @@ footer .wrap{border-top:1px solid rgba(255,255,255,.14);padding-top:24px;display
 footer a{color:#cfe0da}
 .fade{opacity:0;transform:translateY(22px);transition:.8s}.fade.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+
+.btn{color:#0a0d10}.btn.dark{background:var(--sun);color:#0a0d10}.btn.ghost{color:var(--ink);border-color:var(--sun);background:transparent}
+header{background:rgba(10,13,16,.88)}
+.logo img{height:38px;width:auto}
+.card .tag{background:rgba(235,184,144,.14);color:var(--sun)}
+.card.hot{background:linear-gradient(135deg,#ebb890,#d49970);color:#0a0d10;box-shadow:0 26px 50px -24px rgba(212,153,112,.8)}
+.card.hot p,.card.hot .big s{color:#1a1109}.card.hot .tag{background:#0a0d10;color:var(--sun)}
+.card.must{background:#1a2026;border:1.5px solid var(--sun)}.card.must p{color:var(--ink2)}.card.must .tag{background:var(--sun);color:#0a0d10}
+.badge{background:linear-gradient(135deg,#ebb890,#d49970);color:#0a0d10;border:2px solid #fff3e4}
+.ticker{background:#12171b;border-block:1px solid var(--line);color:var(--ink)}
+.band{background:#12171b;border-top:1px solid var(--line)}.band .lead{color:var(--ink2)}
+.offer{border-color:var(--line)}.offer p{color:var(--ink2)}
+.alert{background:linear-gradient(135deg,#ebb890,#d49970);color:#0a0d10}.alert a{color:#0a0d10}
+.steps a{color:var(--sun)}
+.traits span{border-color:var(--sun)}
+.pills button{border-color:var(--sun);color:var(--ink)}.pills button.on{background:var(--sun);color:#0a0d10}
+.form input,.form textarea{background:#0a0d10;color:var(--ink);border-color:var(--line)}
+.contact{background:#12171b;border-top:1px solid var(--line)}
+footer{background:#12171b}
+.hero h1 em{background:linear-gradient(135deg,#ebb890,#c58257);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Fahrschule Sado"><i>S</i>Sado</a>
+    <a class="logo" href="#top" aria-label="Fahrschule Tanner"><img src="../img/logo-nav-v3.png" alt="Fahrschule Tanner"></a>
     <nav><a href="#preise">Preise</a><a href="#weg">Weg zum Ausweis</a><a href="#peter">Fahrlehrer</a><a href="#kurse">VKU &amp; Motorrad</a><a href="#faq">Fragen</a></nav>
     <a class="btn" href="#anfrage">Termin sichern</a>
   </div>
@@ -143,7 +163,7 @@ footer a{color:#cfe0da}
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow">Fahrschule Sado · Ostschweiz</span>
+      <span class="eyebrow">Fahrschule Tanner · Ostschweiz</span>
       <h1>Dein Ausweis. <em>Dein Tempo.</em></h1>
       <p class="lead">Persönliche Fahrausbildung in Uzwil und der Ostschweiz. Ein Fahrlehrer begleitet dich von der ersten Lektion bis zur Prüfung, klar, ruhig und ehrlich.</p>
       <div class="row"><a class="btn" href="#anfrage">Termin sichern →</a><a class="btn ghost" href="#preise">Preise ansehen</a></div>
@@ -191,7 +211,7 @@ footer a{color:#cfe0da}
       <li class="fade"><b>01</b><div><h3>Nothelferkurs</h3><p>Für den ersten Lernfahrausweis brauchst du eine Bescheinigung. Sie gilt nach dem Kurs sechs Jahre. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/nothelferkurs.html" target="_blank" rel="noopener">Infos</a></p></div></li>
       <li class="fade"><b>02</b><div><h3>Sehtest</h3><p>Bei einer anerkannten Optikerin, einem Optiker oder bei der Augenärztin. Das Ergebnis gilt zwei Jahre.</p></div></li>
       <li class="fade"><b>03</b><div><h3>Gesuch einreichen</h3><p>Persönlich beim Einwohneramt deiner Wohngemeinde oder beim Strassenverkehrsamt in St. Gallen. Frühestens einen Monat vor dem Mindestalter. Per E-Mail geht es nicht. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/lernfahrausweis.html" target="_blank" rel="noopener">Zum Lernfahrausweis</a></p></div></li>
-      <li class="fade"><b>04</b><div><h3>VKU bei uns</h3><p>4 Kurstage à 2 Stunden, CHF 139. Nächster Kurs ab Januar 2027. <a href="#vku">Zum VKU</a></p></div></li>
+      <li class="fade"><b>04</b><div><h3>VKU bei Peter</h3><p>4 Kurstage à 2 Stunden, CHF 139. Nächster Kurs ab Januar 2027. <a href="#vku">Zum VKU</a></p></div></li>
       <li class="fade"><b>05</b><div><h3>Theorieprüfung</h3><p>Ohne Termin: Du kommst mit deiner Zulassungskarte zu den Prüfungszeiten vorbei. Mit bestandener Prüfung erhältst du automatisch den Lernfahrausweis. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung.html" target="_blank" rel="noopener">Prüfungszeiten</a></p></div></li>
       <li class="fade"><b>06</b><div><h3>Fahrstunden und Prüfung</h3><p>Dein Fahrlehrer bereitet dich auf die praktische Prüfung vor. Die Anmeldung kann über die Fahrschule laufen. <a href="#preise">Fahrstunden und Abos</a></p></div></li>
     </ol>
@@ -205,7 +225,7 @@ footer a{color:#cfe0da}
     <div>
       <span class="eyebrow">Dein Fahrlehrer</span>
       <h2 class="fade">Peter Tanner</h2>
-      <p class="lead fade">Fahrlehrer aus Uzwil. Klar im Ton, ruhig im Auto, ehrlich in der Rückmeldung. Du weisst immer, woran du bist. Volle Aufmerksamkeit statt Massenabfertigung.</p>
+      <p class="lead fade">Peter Tanner ist Fahrlehrer aus Uzwil. Klar im Ton, ruhig im Auto, ehrlich in der Rückmeldung. Du weisst immer, woran du bist. Volle Aufmerksamkeit statt Massenabfertigung.</p>
       <div class="traits fade"><span>Direkt</span><span>Entspannt</span><span>Modern</span><span>Mit Humor</span></div>
       <div class="rev fade"><div class="stars" aria-hidden="true">★★★★★</div><strong>Das loben Fahrschüler besonders</strong><ul><li>Viel Geduld</li><li>Humor und gute Stimmung im Auto</li><li>Sichere Vorbereitung auf die Prüfung</li><li>Faire Preise ohne Überraschungen</li></ul><small>Zusammengefasst aus Bewertungen von Fahrschülern. Sie geben die Meinung einzelner Personen wieder.</small></div>
     </div>
@@ -238,9 +258,9 @@ footer a{color:#cfe0da}
     <details><summary>Brauche ich einen Nothelferkurs?</summary><p>Ja, für den ersten Lernfahrausweis der Kategorien A, A1, B oder B1. Wer schon einen Führerausweis dieser Kategorien hat, ist befreit.</p></details>
     <details><summary>Muss ich mich für die Theorieprüfung anmelden?</summary><p>Nein. Im Kanton St. Gallen gilt das «open door»-Prinzip. Du kommst ohne Voranmeldung zu den Prüfungszeiten und bringst deine Zulassungskarte mit.</p></details>
     <details><summary>Was ändert sich 2027 beim VKU?</summary><p>Ab 1. Januar 2027 ist der VKU Pflicht, bevor du dich zur Theorieprüfung anmelden darfst. Wer die Theorie bis Ende Dezember 2026 besteht, ist von den Änderungen nicht betroffen.</p></details>
-    <details><summary>Schalt- oder Automatikfahrzeug?</summary><p>Beides ist möglich. Sag uns bei der Anfrage, womit du fahren möchtest.</p></details>
-    <details><summary>Was gilt, wenn ich eine Fahrstunde absagen muss?</summary><p>Bis 24 Stunden vorher kannst du kostenlos absagen oder verschieben. Bei späterer Absage oder wenn du nicht erscheinst, wird die Lektion verrechnet. Schreib uns einfach auf WhatsApp.</p></details>
-    <details><summary>Wie bezahle ich?</summary><p>Bequem per TWINT, den Zahlungslink schicken wir dir auf Anfrage per WhatsApp. Fahrstunden und Abos bezahlst du im Voraus oder in der ersten Fahrstunde bar. Kurse (VKU, Motorrad) bezahlst du im Voraus.</p></details>
+    <details><summary>Schalt- oder Automatikfahrzeug?</summary><p>Beides ist möglich. Sag Peter bei der Anfrage, womit du fahren möchtest.</p></details>
+    <details><summary>Was gilt, wenn ich eine Fahrstunde absagen muss?</summary><p>Bis 24 Stunden vorher kannst du kostenlos absagen oder verschieben. Bei späterer Absage oder wenn du nicht erscheinst, wird die Lektion verrechnet. Schreib Peter einfach auf WhatsApp.</p></details>
+    <details><summary>Wie bezahle ich?</summary><p>Bequem per TWINT, den Zahlungslink schickt dir Peter auf Anfrage per WhatsApp. Fahrstunden und Abos bezahlst du im Voraus oder in der ersten Fahrstunde bar. Kurse (VKU, Motorrad) bezahlst du im Voraus.</p></details>
   </div>
 </section>
 
@@ -248,7 +268,7 @@ footer a{color:#cfe0da}
   <div class="wrap">
     <span class="eyebrow">Reservieren</span>
     <h2 class="fade">In 3 Schritten zur Anfrage</h2>
-    <p class="lead">Angebot wählen, Angaben eintragen, per WhatsApp abschicken. Wir melden uns bei dir.</p>
+    <p class="lead">Angebot wählen, Angaben eintragen, per WhatsApp abschicken. Peter meldet sich bei dir.</p>
     <form class="form" id="f" onsubmit="return false">
       <div><span class="lab">Angebot</span><div class="pills" id="offers"></div></div>
       <div id="firstBox" hidden><span class="lab">Erste Buchung bei uns?</span><div class="pills" id="first"></div><p class="hint" id="firstNote"></p></div>
@@ -264,13 +284,13 @@ footer a{color:#cfe0da}
 <section class="contact" id="kontakt" style="padding-bottom:70px">
   <div class="wrap">
     <span class="eyebrow" style="color:var(--sun)">Kontakt</span>
-    <h2>Fahrschule Sado</h2>
+    <h2>Fahrschule Tanner</h2>
     <p class="lead">Dein Fahrlehrer in der Ostschweiz. Uzwil und Umgebung, Thurgau, St. Gallen.</p>
     <div class="row"><a class="btn" href="https://wa.me/41786594545">WhatsApp</a><a class="btn ghost" href="mailto:tannerdrive@bluewin.ch">E-Mail</a></div>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© Fahrschule Sado · Beispiel-Entwurf, nicht öffentlich</span><span><a href="mailto:tannerdrive@bluewin.ch">tannerdrive@bluewin.ch</a></span></div></footer>
+<footer><div class="wrap"><span>© Fahrschule Tanner · Entwurf 2, nicht öffentlich</span><span><a href="mailto:tannerdrive@bluewin.ch">tannerdrive@bluewin.ch</a></span></div></footer>
 
 <script>
 (function(){
@@ -291,7 +311,7 @@ document.getElementById('send').onclick=function(){
  var n=document.getElementById('n').value.trim(),err=document.getElementById('err');
  if(!st.offer||!n||!st.time||(needsFirst()&&!st.first)){err.textContent='Bitte Angebot, Name, Tageszeit'+(needsFirst()?' und «Erste Buchung?»':'')+' auswählen bzw. eintragen.';return}
  err.textContent='';
- var t=['Hallo, ich möchte bei der Fahrschule Sado anfragen.','Angebot: '+st.offer];
+ var t=['Hallo, ich möchte bei der Fahrschule Tanner anfragen.','Angebot: '+st.offer];
  if(needsFirst())t.push(st.first.indexOf('Ja')===0?'Erste Buchung: Versicherung CHF 100 kommt dazu, Total CHF '+(total()+100):'Versicherung bereits bezahlt');
  t.push('Name: '+n);var tel=document.getElementById('t').value.trim();if(tel)t.push('Handy: '+tel);
  var d=document.getElementById('d').value.trim();if(d)t.push('Wunschtermin: '+d);t.push('Tageszeit: '+st.time);
