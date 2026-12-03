@@ -148,9 +148,90 @@ header{background:rgba(10,13,16,.88)}
 .contact{background:#12171b;border-top:1px solid var(--line)}
 footer{background:#12171b}
 .hero h1 em{background:linear-gradient(135deg,#ebb890,#c58257);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== Upgrade: Logo, Icons, Bewegung ===== */
+header .logo img{height:50px}
+.herologo{position:relative;width:min(440px,86%);margin:0 0 26px}
+.herologo img{width:100%;filter:drop-shadow(0 12px 40px rgba(212,153,112,.35))}
+.herologo::after{content:"";position:absolute;inset:0;-webkit-mask:url(../img/logo-v3.png) center/contain no-repeat;mask:url(../img/logo-v3.png) center/contain no-repeat;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 40%,rgba(255,235,210,.9) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:glint 5s ease-in-out infinite}
+@keyframes glint{0%,60%{background-position:-150% 0}100%{background-position:250% 0}}
+.herologo.foot{width:min(340px,80%);margin-bottom:24px}
+.hero::before{content:"";position:absolute;inset:-10% -20% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(212,153,112,.2),transparent 62%);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.hero{position:relative;overflow:hidden}
+@keyframes drift{to{transform:translate(-8%,6%) scale(1.08)}}
+.road{position:absolute;left:0;bottom:62px;width:100%;height:110px;opacity:.55;pointer-events:none}
+.road path{fill:none;stroke:var(--sun);stroke-width:2.5;stroke-dasharray:3 22;stroke-linecap:round;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-100}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-top:30px}
+.chips li{display:flex;align-items:center;gap:8px;font:500 15px var(--head);padding:8px 16px 8px 10px;border:1px solid var(--line);border-radius:99px;background:rgba(235,184,144,.06);backdrop-filter:blur(8px)}
+.ico{width:58px;height:58px;color:var(--sun);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:0;display:block;margin-bottom:6px;filter:drop-shadow(0 0 12px rgba(235,184,144,.4))}
+.ico.sm{width:34px;height:34px;display:inline-block;margin:0 12px 0 0;vertical-align:-8px}
+.chips .ico.sm{width:24px;height:24px;margin:0;vertical-align:0}
+.card.hot .ico{color:#0a0d10;filter:none}
+.fade:not(.in) .ico{stroke-dashoffset:260}
+.fade.in .ico{transition:stroke-dashoffset 1.6s ease .2s}
+.a-pulse{animation:pulseI 2.4s ease-in-out infinite}
+.a-spin{animation:spinI 9s linear infinite}
+.a-turn{animation:turnI 6s ease-in-out infinite}
+.a-bob{animation:bobI 2.6s ease-in-out infinite}
+.a-float{animation:floatI 3.4s ease-in-out infinite}
+.a-drive{animation:driveI 2.8s ease-in-out infinite}
+.a-lean{animation:leanI 3s ease-in-out infinite}
+.a-blink{animation:blinkI 4s ease-in-out infinite}
+.a-wave{animation:waveI 2.2s ease-in-out infinite;transform-origin:20% 90%}
+.a-tick{animation:turnI 8s linear infinite}
+@keyframes pulseI{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes spinI{to{transform:rotate(360deg)}}
+@keyframes turnI{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}}
+@keyframes bobI{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes floatI{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes driveI{0%,100%{transform:translateX(-5px)}50%{transform:translateX(7px)}}
+@keyframes leanI{0%,100%{transform:rotate(-7deg) translateX(-3px)}50%{transform:rotate(5deg) translateX(5px)}}
+@keyframes blinkI{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes waveI{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+.steps h3{display:flex;align-items:center}
+.card,.offer,.box{position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before,.offer::before,.box::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(235,184,144,.18),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before,.offer:hover::before,.box:hover::before{opacity:1}
+.card:hover,.offer:hover,.box:hover{transform:translateY(-6px);border-color:var(--sun)}
+.card.hot:hover{transform:rotate(-1.2deg) translateY(-6px)}
+.card.hot::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.35),transparent 60%)}
+h2{background:linear-gradient(180deg,var(--ink) 40%,#c9a384);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact h2,.band h2{background:none;color:var(--ink)}
+.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow::before{content:"";width:34px;height:1.5px;background:currentColor}
+.steps li{transition:background .3s,padding .3s}.steps li:hover{background:rgba(235,184,144,.05);padding-left:14px}
+.steps b{background:linear-gradient(180deg,var(--sun),#8a5a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glowdot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(212,153,112,.13),transparent 65%);pointer-events:none;z-index:0;transition:transform .15s linear}
+main,header,footer{position:relative;z-index:1}header{position:sticky}
+.prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#d49970,#ebb890);z-index:50}
+@media(prefers-reduced-motion:reduce){.ico,.road path,.herologo::after,.hero::before{animation:none!important}.fade .ico{stroke-dashoffset:0!important}}
+
+/* Bilder: nicht abgeschnitten, kleiner, matt und natürlich */
+.photo{aspect-ratio:auto!important;background:none;border-radius:18px;max-width:460px;justify-self:center;width:100%}
+.photo img{height:auto!important;object-fit:contain!important;border-radius:18px;filter:saturate(.9) contrast(.96) brightness(.97);box-shadow:none}
+.peter .photo{max-width:340px}
+.photo{overflow:visible!important}.badge{left:12px;bottom:-16px}
+.hero .grid{align-items:center}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 5 8 11v11c0 10 7 17 16 21 9-4 16-11 16-21V11z"/><path d="M16 24l6 6 11-12"/></symbol>
+<symbol id="i-spark" viewBox="0 0 48 48"><path d="M24 4l5.5 13.5L43 19l-10.5 9 3.5 14L24 34l-12 8 3.5-14L5 19l13.5-1.5z"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="4"/><path d="M24 20V6M20.5 26 9 33M27.5 26 39 33"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 48 48"><path d="M6 14h36v7a3 3 0 000 6v7H6v-7a3 3 0 000-6z"/><path d="M30 14v20" stroke-dasharray="3 3"/></symbol>
+<symbol id="i-car" viewBox="0 0 48 48"><path d="M6 31l3-11c.6-2 2-3 4-3h22c2 0 3.400 1 4 3l3 11v6h-5v-3H11v3H6z"/><circle cx="14" cy="28" r="2"/><circle cx="34" cy="28" r="2"/><path d="M12 22h24"/></symbol>
+<symbol id="i-book" viewBox="0 0 48 48"><path d="M24 12c-4-3-10-4-17-3v26c7-1 13 0 17 3 4-3 10-4 17-3V9c-7-1-13 0-17 3zM24 12v26"/></symbol>
+<symbol id="i-bike" viewBox="0 0 48 48"><circle cx="11" cy="32" r="7"/><circle cx="37" cy="32" r="7"/><path d="M11 32l8-12h10l8 12M19 20l-3-5h-4M29 20l3-6h5"/></symbol>
+<symbol id="i-cross" viewBox="0 0 48 48"><path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 48 48"><path d="M3 24C9 14 16 10 24 10s15 4 21 14c-6 10-13 14-21 14S9 34 3 24z"/><circle cx="24" cy="24" r="6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 48 48"><path d="M12 5h18l8 8v30H12z"/><path d="M30 5v8h8M18 22h14M18 29h14M18 36h8"/></symbol>
+<symbol id="i-screen" viewBox="0 0 48 48"><path d="M6 10h36v24H6zM16 42h16M24 34v8"/></symbol>
+<symbol id="i-flag" viewBox="0 0 48 48"><path d="M12 6v38M12 8h26l-5 8 5 8H12"/></symbol>
+<symbol id="i-chat" viewBox="0 0 48 48"><path d="M6 8h36v26H22l-10 8v-8H6z"/><path d="M14 18h20M14 25h12"/></symbol>
+<symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44S10 30 10 19a14 14 0 0128 0c0 11-14 25-14 25z"/><circle cx="24" cy="19" r="5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/></symbol>
+</defs></svg>
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Fahrschule Tanner"><img src="../img/logo-nav-v3.png" alt="Fahrschule Tanner"></a>
@@ -163,14 +244,14 @@ footer{background:#12171b}
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow">Fahrschule Tanner · Ostschweiz</span>
+      <div class="herologo" role="img" aria-label="Fahrschule Tanner"><img src="../img/logo-v3.png" alt=""></div><span class="eyebrow">Dein Fahrlehrer in der Ostschweiz</span>
       <h1>Dein Ausweis. <em>Dein Tempo.</em></h1>
       <p class="lead">Persönliche Fahrausbildung in Uzwil und der Ostschweiz. Ein Fahrlehrer begleitet dich von der ersten Lektion bis zur Prüfung, klar, ruhig und ehrlich.</p>
-      <div class="row"><a class="btn" href="#anfrage">Termin sichern →</a><a class="btn ghost" href="#preise">Preise ansehen</a></div>
+      <div class="row"><a class="btn" href="#anfrage">Termin sichern →</a><a class="btn ghost" href="#preise">Preise ansehen</a></div><ul class="chips"><li><svg class="ico a-bob sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pin"/></svg>Uzwil &amp; Ostschweiz</li><li><svg class="ico a-turn sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-wheel"/></svg>Schalt &amp; Automat</li><li><svg class="ico a-tick sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-clock"/></svg>Gratis absagen bis 24 h</li></ul>
     </div>
     <div class="photo fade"><img src="../img/auto-neu.jpg" alt="Schwarzes Fahrschulauto in der Ostschweiz"><div class="badge"><small>Nächster VKU</small>ab Januar 2027</div></div>
   </div>
-  <div class="ticker" aria-hidden="true"><div><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Dein Fahrlehrer in der Ostschweiz</span><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Dein Fahrlehrer in der Ostschweiz</span></div></div>
+  <svg class="road" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C200 20 400 120 600 60S1000 10 1200 70"/></svg><div class="ticker" aria-hidden="true"><div><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Dein Fahrlehrer in der Ostschweiz</span><span>Fahrstunden</span><span>VKU</span><span>Motorradgrundkurs</span><span>Dein Fahrlehrer in der Ostschweiz</span></div></div>
 </section>
 
 <section id="preise">
@@ -179,10 +260,10 @@ footer{background:#12171b}
     <h2 class="fade">Transparent.<br>Ohne Überraschungen.</h2>
     <p class="lead fade">Alles vorab klar. Du bezahlst bequem per TWINT oder in der ersten Fahrstunde bar.</p>
     <div class="cards">
-      <article class="card must fade"><span class="tag">Obligatorisch</span><div class="big">CHF 100</div><p><strong>Versicherung, einmalig.</strong> Du bezahlst sie nur beim ersten Mal, vor der ersten Fahrstunde oder dem ersten Abo. Danach entfällt sie.</p></article>
-      <article class="card hot fade"><span class="tag">Jubiläumsaktion</span><div class="big">CHF 345<s>statt CHF 435</s></div><p><strong>Die ersten 5 Fahrlektionen.</strong> Pro Lektion CHF 69 statt CHF 87. Du sparst CHF 90.</p></article>
-      <article class="card fade"><span class="tag">Einzellektion</span><div class="big">CHF 87</div><p>Pro Fahrlektion (45 Minuten) in der Ostschweiz.</p></article>
-      <article class="card fade"><span class="tag">10er-Abo</span><div class="big">CHF 800<s>statt CHF 870</s></div><p>10 Fahrlektionen à CHF 80. Du sparst CHF 70.</p></article>
+      <article class="card must fade"><svg class="ico a-pulse" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-shield"/></svg><span class="tag">Obligatorisch</span><div class="big">CHF 100</div><p><strong>Versicherung, einmalig.</strong> Du bezahlst sie nur beim ersten Mal, vor der ersten Fahrstunde oder dem ersten Abo. Danach entfällt sie.</p></article>
+      <article class="card hot fade"><svg class="ico a-spin" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-spark"/></svg><span class="tag">Jubiläumsaktion</span><div class="big">CHF 345<s>statt CHF 435</s></div><p><strong>Die ersten 5 Fahrlektionen.</strong> Pro Lektion CHF 69 statt CHF 87. Du sparst CHF 90.</p></article>
+      <article class="card fade"><svg class="ico a-turn" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-wheel"/></svg><span class="tag">Einzellektion</span><div class="big">CHF 87</div><p>Pro Fahrlektion (45 Minuten) in der Ostschweiz.</p></article>
+      <article class="card fade"><svg class="ico a-bob" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ticket"/></svg><span class="tag">10er-Abo</span><div class="big">CHF 800<s>statt CHF 870</s></div><p>10 Fahrlektionen à CHF 80. Du sparst CHF 70.</p></article>
     </div>
     <p class="note">Dazu kommen Gebühren beim Strassenverkehrsamt St. Gallen (Stand Oktober 2026, ohne Gewähr): Gesuch um Lernfahrausweis CHF 30, Theorieprüfung CHF 30, praktische Prüfung Auto (B) CHF 150, Motorrad A / A1 ebenfalls CHF 150. Nothelferkurs und Sehtest kosten je nach Anbieter unterschiedlich.</p>
   </div>
@@ -194,9 +275,9 @@ footer{background:#12171b}
     <h2 class="fade">Dein Einstieg nach Mass</h2>
     <p class="lead fade">Auto, VKU und Motorradgrundkurs aus einer Hand. Du lernst dort, wo du später selbst unterwegs bist.</p>
     <div class="offers">
-      <article class="offer fade"><h3>Fahrstunden</h3><div class="p">ab CHF 69</div><p>Auto mit Schaltung oder Automatik, ganz nach Wunsch. CHF 69 pro Lektion gilt nur für die ersten 5 Fahrstunden der Jubiläumsaktion. Danach CHF 87, im 10er-Abo CHF 80.</p><a href="#preise">Zu den Preisen →</a></article>
-      <article class="offer fade"><h3>VKU</h3><div class="p">CHF 139</div><p>4 Kurstage à 2 Stunden, die du komplett besuchst. Nächster Kurs ab Januar 2027.</p><a href="#vku">Zum VKU →</a></article>
-      <article class="offer fade"><h3>Motorrad</h3><div class="p">CHF 540</div><p>Grundkurs für Kategorie A, A1 und A35kW. Wähle deinen Starttermin.</p><a href="#motorrad">Zum Motorradkurs →</a></article>
+      <article class="offer fade"><svg class="ico a-drive" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-car"/></svg><h3>Fahrstunden</h3><div class="p">ab CHF 69</div><p>Auto mit Schaltung oder Automatik, ganz nach Wunsch. CHF 69 pro Lektion gilt nur für die ersten 5 Fahrstunden der Jubiläumsaktion. Danach CHF 87, im 10er-Abo CHF 80.</p><a href="#preise">Zu den Preisen →</a></article>
+      <article class="offer fade"><svg class="ico a-float" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-book"/></svg><h3>VKU</h3><div class="p">CHF 139</div><p>4 Kurstage à 2 Stunden, die du komplett besuchst. Nächster Kurs ab Januar 2027.</p><a href="#vku">Zum VKU →</a></article>
+      <article class="offer fade"><svg class="ico a-lean" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bike"/></svg><h3>Motorrad</h3><div class="p">CHF 540</div><p>Grundkurs für Kategorie A, A1 und A35kW. Wähle deinen Starttermin.</p><a href="#motorrad">Zum Motorradkurs →</a></article>
     </div>
   </div>
 </section>
@@ -208,12 +289,12 @@ footer{background:#12171b}
     <p class="lead fade">Das brauchst du für den Auto-Fahrausweis (Kategorie B) im Kanton St. Gallen, in der richtigen Reihenfolge.</p>
     <div class="alert fade"><b>Neu ab 1. Januar 2027</b>Der VKU besteht dann aus 4 Kurstagen à 2 Stunden. Er ist Pflicht, bevor du dich zur Theorieprüfung anmelden darfst. Die Theorieprüfung hat neu 55 statt 50 Fragen. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung/neuerungen-fahrausbildung-2027.html" target="_blank" rel="noopener">Alle Details beim Strassenverkehrsamt</a></div>
     <ol class="steps">
-      <li class="fade"><b>01</b><div><h3>Nothelferkurs</h3><p>Für den ersten Lernfahrausweis brauchst du eine Bescheinigung. Sie gilt nach dem Kurs sechs Jahre. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/nothelferkurs.html" target="_blank" rel="noopener">Infos</a></p></div></li>
-      <li class="fade"><b>02</b><div><h3>Sehtest</h3><p>Bei einer anerkannten Optikerin, einem Optiker oder bei der Augenärztin. Das Ergebnis gilt zwei Jahre.</p></div></li>
-      <li class="fade"><b>03</b><div><h3>Gesuch einreichen</h3><p>Persönlich beim Einwohneramt deiner Wohngemeinde oder beim Strassenverkehrsamt in St. Gallen. Frühestens einen Monat vor dem Mindestalter. Per E-Mail geht es nicht. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/lernfahrausweis.html" target="_blank" rel="noopener">Zum Lernfahrausweis</a></p></div></li>
-      <li class="fade"><b>04</b><div><h3>VKU bei Peter</h3><p>4 Kurstage à 2 Stunden, CHF 139. Nächster Kurs ab Januar 2027. <a href="#vku">Zum VKU</a></p></div></li>
-      <li class="fade"><b>05</b><div><h3>Theorieprüfung</h3><p>Ohne Termin: Du kommst mit deiner Zulassungskarte zu den Prüfungszeiten vorbei. Mit bestandener Prüfung erhältst du automatisch den Lernfahrausweis. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung.html" target="_blank" rel="noopener">Prüfungszeiten</a></p></div></li>
-      <li class="fade"><b>06</b><div><h3>Fahrstunden und Prüfung</h3><p>Dein Fahrlehrer bereitet dich auf die praktische Prüfung vor. Die Anmeldung kann über die Fahrschule laufen. <a href="#preise">Fahrstunden und Abos</a></p></div></li>
+      <li class="fade"><b>01</b><div><h3><svg class="ico a-pulse sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cross"/></svg>Nothelferkurs</h3><p>Für den ersten Lernfahrausweis brauchst du eine Bescheinigung. Sie gilt nach dem Kurs sechs Jahre. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/nothelferkurs.html" target="_blank" rel="noopener">Infos</a></p></div></li>
+      <li class="fade"><b>02</b><div><h3><svg class="ico a-blink sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-eye"/></svg>Sehtest</h3><p>Bei einer anerkannten Optikerin, einem Optiker oder bei der Augenärztin. Das Ergebnis gilt zwei Jahre.</p></div></li>
+      <li class="fade"><b>03</b><div><h3><svg class="ico a-float sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>Gesuch einreichen</h3><p>Persönlich beim Einwohneramt deiner Wohngemeinde oder beim Strassenverkehrsamt in St. Gallen. Frühestens einen Monat vor dem Mindestalter. Per E-Mail geht es nicht. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/lernfahrausweis.html" target="_blank" rel="noopener">Zum Lernfahrausweis</a></p></div></li>
+      <li class="fade"><b>04</b><div><h3><svg class="ico a-bob sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-screen"/></svg>VKU bei Peter</h3><p>4 Kurstage à 2 Stunden, CHF 139. Nächster Kurs ab Januar 2027. <a href="#vku">Zum VKU</a></p></div></li>
+      <li class="fade"><b>05</b><div><h3><svg class="ico a-float sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-book"/></svg>Theorieprüfung</h3><p>Ohne Termin: Du kommst mit deiner Zulassungskarte zu den Prüfungszeiten vorbei. Mit bestandener Prüfung erhältst du automatisch den Lernfahrausweis. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung.html" target="_blank" rel="noopener">Prüfungszeiten</a></p></div></li>
+      <li class="fade"><b>06</b><div><h3><svg class="ico a-wave sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flag"/></svg>Fahrstunden und Prüfung</h3><p>Dein Fahrlehrer bereitet dich auf die praktische Prüfung vor. Die Anmeldung kann über die Fahrschule laufen. <a href="#preise">Fahrstunden und Abos</a></p></div></li>
     </ol>
     <p class="note">Alle Angaben ohne Gewähr, Stand Ende November 2026. Massgebend sind die aktuellen Informationen des Strassenverkehrs- und Schifffahrtsamts des Kantons St. Gallen. Strassenverkehrsamt: <a href="tel:+41582292222">058 229 22 22</a></p>
   </div>
@@ -237,11 +318,11 @@ footer{background:#12171b}
     <span class="eyebrow">Kurse</span>
     <h2 class="fade">VKU und Motorrad</h2>
     <div class="two">
-      <article class="box fade" id="vku"><h3>VKU in 4 Kurstagen</h3>
+      <article class="box fade" id="vku"><h3><svg class="ico a-float sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-book"/></svg>VKU in 4 Kurstagen</h3>
         <dl><dt>Preis</dt><dd>CHF 139</dd><dt>Umfang</dt><dd>4 × 2 Stunden</dd><dt>Nächster Kurs</dt><dd>ab Januar 2027</dd><dt>Kurszeiten</dt><dd>nach der Anmeldung</dd></dl>
         <p class="note">Der VKU muss immer vollständig besucht werden. Die Anmeldung ist gültig, sobald die Zahlung eingegangen ist.</p>
         <p style="margin-top:18px"><a class="btn dark" href="#anfrage">VKU reservieren</a></p></article>
-      <article class="box fade" id="motorrad"><h3>Motorradgrundkurs</h3>
+      <article class="box fade" id="motorrad"><h3><svg class="ico a-lean sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bike"/></svg>Motorradgrundkurs</h3>
         <dl><dt>Preis</dt><dd>CHF 540</dd><dt>Kategorien</dt><dd>A, A1, A35kW</dd></dl>
         <p class="note" style="margin-bottom:8px">Mindestausrüstung laut Strassenverkehrsamt St. Gallen. Fehlt sie, kann die Prüfung nicht gefahren werden:</p>
         <ul><li>Geprüfter Schutzhelm</li><li>Motorradhandschuhe</li><li>Motorradjacke oder Jacke mit langen Ärmeln</li><li>Motorradhose oder lange Hose</li><li>Motorradstiefel oder feste, geschlossene Schuhe</li></ul>
@@ -284,7 +365,7 @@ footer{background:#12171b}
 <section class="contact" id="kontakt" style="padding-bottom:70px">
   <div class="wrap">
     <span class="eyebrow" style="color:var(--sun)">Kontakt</span>
-    <h2>Fahrschule Tanner</h2>
+    <div class="herologo foot"><img src="../img/logo-v3.png" alt="Fahrschule Tanner"></div><h2>Dein Fahrlehrer in der Ostschweiz</h2>
     <p class="lead">Dein Fahrlehrer in der Ostschweiz. Uzwil und Umgebung, Thurgau, St. Gallen.</p>
     <div class="row"><a class="btn" href="https://wa.me/41786594545">WhatsApp</a><a class="btn ghost" href="mailto:tannerdrive@bluewin.ch">E-Mail</a></div>
   </div>
@@ -319,6 +400,11 @@ document.getElementById('send').onclick=function(){
  window.open('https://wa.me/41786594545?text='+encodeURIComponent(t.join('\n')),'_blank');
 };
 })();
+
+(function(){var g=document.createElement('div');g.className='glowdot';document.body.appendChild(g);var pr=document.createElement('div');pr.className='prog';document.body.appendChild(pr);
+window.addEventListener('mousemove',function(e){g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'});
+window.addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+document.querySelectorAll('.card,.offer,.box').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});})();
 </script>
 </body>
 </html>
