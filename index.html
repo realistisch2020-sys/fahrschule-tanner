@@ -65,7 +65,8 @@ header .btn{padding:10px 20px;font-size:16px}
 .card.hot{background:var(--coral);color:#fff;border:0;transform:rotate(-1.2deg);box-shadow:0 26px 50px -24px rgba(255,90,54,.9)}
 .card.hot p{color:#fff}.card.hot .tag{background:#fff;color:var(--coral)}.card.hot .big s{color:#fff}
 .card.must{background:var(--pine);color:#fff;border:0}.card.must p{color:#cfe0da}.card.must .tag{background:var(--sun);color:var(--ink)}
-.day.full{opacity:.35;text-decoration:line-through;cursor:not-allowed;background:transparent!important;box-shadow:none!important}.resv{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--sun);background:rgba(212,153,112,.12);color:#fff;font-size:15px;line-height:1.45}.resv svg{flex:none;width:26px;height:26px;margin-top:1px;color:var(--sun)}.resv strong{color:var(--sun)}.resv.big{max-width:46em;margin:0 0 22px}
+.day.full{opacity:.35;text-decoration:line-through;cursor:not-allowed;background:transparent!important;box-shadow:none!important}@keyframes resvblink{0%,100%{box-shadow:0 0 0 0 rgba(235,184,144,.0);background:rgba(212,153,112,.12);border-color:var(--sun)}50%{box-shadow:0 0 0 7px rgba(235,184,144,.28),0 0 26px rgba(235,184,144,.45);background:rgba(212,153,112,.30);border-color:#ffd6b0}}.resv{animation:resvblink 1.6s ease-in-out infinite}.resv svg{animation:resvico 1.6s ease-in-out infinite}@keyframes resvico{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){.resv,.resv svg{animation:none}}
+.resv{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--sun);background:rgba(212,153,112,.12);color:#fff;font-size:15px;line-height:1.45}.resv svg{flex:none;width:26px;height:26px;margin-top:1px;color:var(--sun)}.resv strong{color:var(--sun)}.resv.big{max-width:46em;margin:0 0 22px}
 .note{margin-top:22px;color:var(--ink2);font-size:15px;max-width:48em}
 /* Angebote */
 .band{background:var(--pine);color:#fff;border-radius:var(--r) var(--r) 0 0}
@@ -505,6 +506,7 @@ a.rbtn[href^="tel:"]{background:#25D366;border-color:#25D366}a.rbtn[href^="tel:"
     <h2 class="fade">In 3 Schritten zur Anfrage</h2>
     <p class="lead">Angebot wählen, Angaben eintragen, per WhatsApp abschicken. Peter meldet sich bei dir.</p>
     <form class="form" id="f" onsubmit="return false">
+      <div class="resv" role="note" style="margin:0 0 18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><strong>VKU und Motorradgrundkurs:</strong> Erst mit Zahlung ist dein Platz reserviert. Ohne Zahlung hast du keinen Platz.</div></div>
       <div><span class="lab">Angebot</span><div class="pills" id="offers"></div></div>
       <div id="firstBox" hidden><span class="lab">Erste Buchung bei uns?</span><div class="pills" id="first"></div><p class="hint" id="firstNote"></p></div>
       <div class="cols"><div><label for="n">Name *</label><input id="n" autocomplete="name"></div><div><label for="t">Handynummer</label><input id="t" type="tel" autocomplete="tel"></div></div>
