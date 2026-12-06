@@ -66,7 +66,7 @@ header .btn{padding:10px 20px;font-size:16px}
 .card.hot p{color:#fff}.card.hot .tag{background:#fff;color:var(--coral)}.card.hot .big s{color:#fff}
 .card.must{background:var(--pine);color:#fff;border:0}.card.must p{color:#cfe0da}.card.must .tag{background:var(--sun);color:var(--ink)}
 .day.full{opacity:.35;text-decoration:line-through;cursor:not-allowed;background:transparent!important;box-shadow:none!important}@keyframes resvblink{0%,100%{box-shadow:0 0 0 0 rgba(235,184,144,.0);background:rgba(212,153,112,.12);border-color:var(--sun)}50%{box-shadow:0 0 0 7px rgba(235,184,144,.28),0 0 26px rgba(235,184,144,.45);background:rgba(212,153,112,.30);border-color:#ffd6b0}}.resv{animation:resvblink 1.6s ease-in-out infinite}.resv svg{animation:resvico 1.6s ease-in-out infinite}@keyframes resvico{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){.resv,.resv svg{animation:none}}
-.resv{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--sun);background:rgba(212,153,112,.12);color:#fff;font-size:15px;line-height:1.45}.resv svg{flex:none;width:26px;height:26px;margin-top:1px;color:var(--sun)}.resv strong{color:var(--sun)}.resv.big{max-width:46em;margin:0 0 22px}
+#firstBox.need{padding:14px;border:1.5px solid var(--sun);border-radius:16px;animation:resvblink 1.6s ease-in-out infinite}.resv{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--sun);background:rgba(212,153,112,.12);color:#fff;font-size:15px;line-height:1.45}.resv svg{flex:none;width:26px;height:26px;margin-top:1px;color:var(--sun)}.resv strong{color:var(--sun)}.resv.big{max-width:46em;margin:0 0 22px}
 .note{margin-top:22px;color:var(--ink2);font-size:15px;max-width:48em}
 /* Angebote */
 .band{background:var(--pine);color:#fff;border-radius:var(--r) var(--r) 0 0}
@@ -508,11 +508,12 @@ a.rbtn[href^="tel:"]{background:#25D366;border-color:#25D366}a.rbtn[href^="tel:"
     <form class="form" id="f" onsubmit="return false">
       <div class="resv" role="note" style="margin:0 0 18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><strong>VKU und Motorradgrundkurs:</strong> Erst mit Zahlung ist dein Platz reserviert. Ohne Zahlung hast du keinen Platz.</div></div>
       <div><span class="lab">Angebot</span><div class="pills" id="offers"></div></div>
-      <div id="firstBox" hidden><span class="lab">Erste Buchung bei uns?</span><div class="pills" id="first"></div><p class="hint" id="firstNote"></p></div>
+      <div id="firstBox" hidden><span class="lab">Erste Buchung bei uns? * (zuerst wählen, sonst geht es nicht weiter)</span><div class="pills" id="first"></div><p class="hint" id="firstNote"></p></div>
       <div class="cols"><div><label for="n">Name *</label><input id="n" autocomplete="name"></div><div><label for="t">Handynummer</label><input id="t" type="tel" autocomplete="tel"></div></div>
       <div class="cols"><div><label for="d">Wunschtermin</label><input id="d" placeholder="z. B. Dienstag nach 17 Uhr"></div><div><span class="lab">Tageszeit *</span><div class="pills" id="time"></div></div></div>
       <div><label for="m">Nachricht</label><textarea id="m" rows="3"></textarea></div>
       <div class="err" id="err" role="alert"></div>
+      <div id="nextBox" class="resv" hidden style="margin:0"></div>
       <div><button class="btn" id="send" type="button">Anfrage per WhatsApp senden →</button></div>
     </form>
   </div>
@@ -562,10 +563,16 @@ function render(){pills('offers',OFF,'offer');pills('time',TIME,'time');
  var fb=document.getElementById('firstBox');fb.hidden=!needsFirst();
  if(needsFirst()){pills('first',['Ja, erste Buchung','Nein, ich war schon da'],'first');
   document.getElementById('firstNote').textContent=st.first.indexOf('Ja')===0?'Beim ersten Mal kommt die obligatorische Versicherung von CHF 100 dazu. Total zu bezahlen: CHF '+(total()+100)+'.':''}}
+function nextStep(){var nb=document.getElementById('nextBox'),h='',o=st.offer;
+ if(/^VKU/.test(o))h='<div><strong>Nächster Schritt:</strong> Wähle den VKU-Kurs und bezahle direkt dort. <a class="btn" style="margin-top:10px" href="vku-treffpoint/?fahrschule=tanner#anmeldung" target="_blank" rel="noopener">Zum VKU bezahlen ↗</a></div>';
+ else if(/^Motorrad/.test(o))h='<div><strong>Nächster Schritt:</strong> Wähle deinen Starttermin im Kalender und bezahle direkt per TWINT. <a class="btn" style="margin-top:10px" href="#kalender">Zum Kalender und Bezahlen</a></div>';
+ else if(needsFirst()&&st.first){var tt=total()+(st.first.indexOf('Ja')===0?100:0);h='<div><strong>Total zu bezahlen: CHF '+tt+'.</strong> Sende die Anfrage ab. Danach bekommst du den TWINT-Link, und mit der Zahlung ist dein Platz reserviert.</div>'}
+ nb.hidden=!h;nb.innerHTML=h}
+var _r=render;render=function(){_r();nextStep();var fb=document.getElementById('firstBox');fb.classList.toggle('need',needsFirst()&&!st.first)};
 render();
 document.getElementById('send').onclick=function(){
  var n=document.getElementById('n').value.trim(),err=document.getElementById('err');
- if(!st.offer||!n||!st.time||(needsFirst()&&!st.first)){err.textContent='Bitte Angebot, Name, Tageszeit'+(needsFirst()?' und «Erste Buchung?»':'')+' auswählen bzw. eintragen.';return}
+ if(!st.offer||!n||!st.time||(needsFirst()&&!st.first)){err.textContent='Bitte Angebot, Name, Tageszeit'+(needsFirst()?' und «Erste Buchung?»':'')+' auswählen bzw. eintragen.';if(needsFirst()&&!st.first){var fx=document.getElementById('firstBox');if(fx.scrollIntoView)fx.scrollIntoView({behavior:'smooth',block:'center'})}return}
  err.textContent='';
  var t=['Hallo, ich möchte bei der Fahrschule Tanner anfragen.','Angebot: '+st.offer];
  if(needsFirst())t.push(st.first.indexOf('Ja')===0?'Erste Buchung: Versicherung CHF 100 kommt dazu, Total CHF '+(total()+100):'Versicherung bereits bezahlt');
