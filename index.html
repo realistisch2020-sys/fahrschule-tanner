@@ -65,6 +65,7 @@ header .btn{padding:10px 20px;font-size:16px}
 .card.hot{background:var(--coral);color:#fff;border:0;transform:rotate(-1.2deg);box-shadow:0 26px 50px -24px rgba(255,90,54,.9)}
 .card.hot p{color:#fff}.card.hot .tag{background:#fff;color:var(--coral)}.card.hot .big s{color:#fff}
 .card.must{background:var(--pine);color:#fff;border:0}.card.must p{color:#cfe0da}.card.must .tag{background:var(--sun);color:var(--ink)}
+.resv{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--sun);background:rgba(212,153,112,.12);color:#fff;font-size:15px;line-height:1.45}.resv svg{flex:none;width:26px;height:26px;margin-top:1px;color:var(--sun)}.resv strong{color:var(--sun)}.resv.big{max-width:46em;margin:0 0 22px}
 .note{margin-top:22px;color:var(--ink2);font-size:15px;max-width:48em}
 /* Angebote */
 .band{background:var(--pine);color:#fff;border-radius:var(--r) var(--r) 0 0}
@@ -455,13 +456,13 @@ a.rbtn[href^="tel:"]{background:#25D366;border-color:#25D366}a.rbtn[href^="tel:"
     <div class="two">
       <article class="box fade" id="vku"><h3><svg class="ico a-float sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-light"/></svg>VKU in 4 Kurstagen</h3>
         <dl><dt>Preis</dt><dd>CHF 139</dd><dt>Umfang</dt><dd>4 × 2 Stunden</dd><dt>Nächster Kurs</dt><dd>ab Januar 2027</dd><dt>Kurszeiten</dt><dd>nach der Anmeldung</dd></dl>
-        <p class="note">Der VKU muss immer vollständig besucht werden. Die Anmeldung ist gültig, sobald die Zahlung eingegangen ist.</p>
+        <p class="note">Der VKU muss immer vollständig besucht werden.</p><div class="resv" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><strong>Erst mit Zahlung reserviert.</strong> Dein Platz im VKU-Kurs ist erst reserviert, wenn der Betrag bezahlt ist. Ohne Zahlung gibt es keinen Platz.</div></div>
         <p style="margin-top:18px"><a class="btn dark" href="vku-treffpoint/?fahrschule=tanner#anmeldung" target="_blank" rel="noopener">VKU reservieren ↗</a></p></article>
       <article class="box fade" id="motorrad"><h3><svg class="ico a-lean sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bike"/></svg>Motorradgrundkurs</h3>
         <dl><dt>Preis</dt><dd>CHF 540</dd><dt>Kategorien</dt><dd>A, A1, A35kW</dd><dt>Kurstage</dt><dd>Do + Fr 17–21 Uhr</dd><dt>&nbsp;</dt><dd>Sa 7.30–11.30 Uhr</dd></dl>
         <p class="note" style="margin-bottom:8px">Mindestausrüstung laut Strassenverkehrsamt St. Gallen. Fehlt sie, kann die Prüfung nicht gefahren werden:</p>
         <ul><li>Geprüfter Schutzhelm</li><li>Motorradhandschuhe</li><li>Motorradjacke oder Jacke mit langen Ärmeln</li><li>Motorradhose oder lange Hose</li><li>Motorradstiefel oder feste, geschlossene Schuhe</li></ul>
-        <p style="margin-top:18px"><a class="btn dark" href="#kalender">Starttermin wählen</a></p></article>
+        <div class="resv" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><strong>Erst mit Zahlung reserviert.</strong> Dein Platz im Motorradgrundkurs ist erst reserviert, wenn der Betrag bezahlt ist. Ohne Zahlung gibt es keinen Platz.</div></div><p style="margin-top:18px"><a class="btn dark" href="#kalender">Starttermin wählen</a></p></article>
     </div>
   </div>
 </section>
@@ -471,14 +472,14 @@ a.rbtn[href^="tel:"]{background:#25D366;border-color:#25D366}a.rbtn[href^="tel:"
     <span class="eyebrow">Motorrad-Kalender</span>
     <h2 class="fade">Dein Starttermin auf zwei Rädern</h2>
     <p class="lead fade">Motorradgrundkurs für CHF 540, Kategorie A, A1 und A35kW. Jeden Monat in der ersten Woche: Donnerstagabend und Freitagabend von 17 bis 21 Uhr, Samstagmorgen von 7.30 bis 11.30 Uhr. Tippe auf einen markierten Tag und bezahl direkt per TWINT.</p>
-    <div class="months fade" id="months"></div>
+    <div class="resv big fade" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><strong>Wichtig:</strong> Dein Termin ist erst reserviert, wenn du den Betrag bezahlt hast. Nur Auswählen reicht nicht.</div></div><div class="months fade" id="months"></div>
     <div class="stepsbar fade"><span class="on" id="sb1"><b>1</b>Termin wählen</span><i></i><span id="sb2"><b>2</b>Direkt bezahlen</span></div>
     <div class="selbox fade" id="selbox">
       <div><span class="lab" style="color:var(--ink2)">Dein gewählter Termin</span><div class="tt" id="selTitle">Noch kein Termin gewählt</div><div class="hint" id="selSub">Tippe oben auf einen markierten Tag.</div></div>
       <div class="selcol">
         <a class="pay" id="pay" href="#kalender"><img src="img/twint.png" alt="TWINT"><span id="payLabel">Mit TWINT bezahlen</span></a>
         <a class="btn ghost" id="waCourse" style="justify-content:center" href="https://wa.me/41786594545" target="_blank" rel="noopener">Lieber per WhatsApp anfragen</a>
-        <div class="hint">Nach der Wahl geht es direkt weiter zum Bezahlen. Bis Peters TWINT-Link verbunden ist, schickt er ihn dir per WhatsApp.</div>
+        <div class="hint"><strong>Reserviert ist der Platz erst nach der Zahlung.</strong> Nach der Wahl geht es direkt weiter zum Bezahlen. Bis Peters TWINT-Link verbunden ist, schickt er ihn dir per WhatsApp.</div>
       </div>
     </div>
   </div>
@@ -494,7 +495,7 @@ a.rbtn[href^="tel:"]{background:#25D366;border-color:#25D366}a.rbtn[href^="tel:"
     <details><summary>Was ändert sich 2027 beim VKU?</summary><p>Ab 1. Januar 2027 ist der VKU Pflicht, bevor du dich zur Theorieprüfung anmelden darfst. Wer die Theorie bis Ende Dezember 2026 besteht, ist von den Änderungen nicht betroffen. <a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung/neuerungen-fahrausbildung-2027.html" target="_blank" rel="noopener">Details beim Kanton</a></p></details>
     <details><summary>Manuell oder Automat?</summary><p>Beides ist möglich. Sag Peter bei der Anfrage, womit du fahren möchtest.</p></details>
     <details><summary>Was gilt, wenn ich eine Fahrstunde absagen muss?</summary><p>Bis 24 Stunden vorher kannst du kostenlos absagen oder verschieben. Bei späterer Absage oder wenn du nicht erscheinst, wird die Lektion verrechnet. Schreib Peter einfach auf WhatsApp.</p></details>
-    <details><summary>Wie bezahle ich?</summary><p>Bequem per TWINT, den Zahlungslink schickt dir Peter auf Anfrage per WhatsApp. Fahrstunden und Abos bezahlst du im Voraus oder in der ersten Fahrstunde bar. Kurse (VKU, Motorrad) bezahlst du im Voraus.</p></details>
+    <details><summary>Wie bezahle ich?</summary><p><strong>VKU und Motorradgrundkurs sind erst reserviert, wenn der Betrag bezahlt ist.</strong> Bequem per TWINT, den Zahlungslink schickt dir Peter auf Anfrage per WhatsApp. Fahrstunden und Abos bezahlst du im Voraus oder in der ersten Fahrstunde bar. Kurse (VKU, Motorrad) bezahlst du im Voraus.</p></details>
   </div>
 </section>
 
