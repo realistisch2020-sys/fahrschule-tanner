@@ -328,6 +328,7 @@ dialog h2{font-size:34px;margin-bottom:14px;background:none;color:var(--ink)}dia
 .rcar{width:104px!important;height:78px!important;margin:-39px 0 0 -52px!important}.rcar{filter:drop-shadow(0 8px 16px rgba(0,0,0,.9)) drop-shadow(0 0 22px rgba(235,184,144,.85))!important}
 @media(max-width:560px){.rcar{width:84px!important;height:63px!important;margin:-31px 0 0 -42px!important}}
 .tile.hotp .fg{object-fit:cover;inset:0;height:78%}.tile .badgei{position:absolute;top:12px;right:12px;width:46px!important;height:46px;margin:0!important;max-width:none;padding:8px;border-radius:50%;background:linear-gradient(135deg,#ebb890,#d49970);color:#0a0d10!important;stroke:#0a0d10;filter:none!important;z-index:2}
+button.day[aria-pressed="true"]{box-shadow:0 0 0 2px var(--sun) inset}
 </style>
 </head>
 <body>
@@ -443,7 +444,7 @@ dialog h2{font-size:34px;margin-bottom:14px;background:none;color:var(--ink)}dia
         <p class="note">Der VKU muss immer vollständig besucht werden. Die Anmeldung ist gültig, sobald die Zahlung eingegangen ist.</p>
         <p style="margin-top:18px"><a class="btn dark" href="../vku-treffpoint/?fahrschule=tanner#anmeldung" target="_blank" rel="noopener">VKU reservieren ↗</a></p></article>
       <article class="box fade" id="motorrad"><h3><svg class="ico a-lean sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bike"/></svg>Motorradgrundkurs</h3>
-        <dl><dt>Preis</dt><dd>CHF 540</dd><dt>Kategorien</dt><dd>A, A1, A35kW</dd></dl>
+        <dl><dt>Preis</dt><dd>CHF 540</dd><dt>Kategorien</dt><dd>A, A1, A35kW</dd><dt>Kurstage</dt><dd>Do + Fr 17–21 Uhr</dd><dt>&nbsp;</dt><dd>Sa 7.30–11.30 Uhr</dd></dl>
         <p class="note" style="margin-bottom:8px">Mindestausrüstung laut Strassenverkehrsamt St. Gallen. Fehlt sie, kann die Prüfung nicht gefahren werden:</p>
         <ul><li>Geprüfter Schutzhelm</li><li>Motorradhandschuhe</li><li>Motorradjacke oder Jacke mit langen Ärmeln</li><li>Motorradhose oder lange Hose</li><li>Motorradstiefel oder feste, geschlossene Schuhe</li></ul>
         <p style="margin-top:18px"><a class="btn dark" href="#kalender">Starttermin wählen</a></p></article>
@@ -455,7 +456,7 @@ dialog h2{font-size:34px;margin-bottom:14px;background:none;color:var(--ink)}dia
   <div class="wrap">
     <span class="eyebrow">Motorrad-Kalender</span>
     <h2 class="fade">Dein Starttermin auf zwei Rädern</h2>
-    <p class="lead fade">Motorradgrundkurs für CHF 540, Kategorie A, A1 und A35kW. Tippe auf einen markierten Tag und bezahl direkt per TWINT. Die Termine sind noch Beispiele zum Ausprobieren.</p>
+    <p class="lead fade">Motorradgrundkurs für CHF 540, Kategorie A, A1 und A35kW. Jeden Monat in der ersten Woche: Donnerstagabend und Freitagabend von 17 bis 21 Uhr, Samstagmorgen von 7.30 bis 11.30 Uhr. Tippe auf einen markierten Tag und bezahl direkt per TWINT.</p>
     <div class="months fade" id="months"></div>
     <div class="selbox fade">
       <div><span class="lab" style="color:var(--ink2)">Dein gewählter Termin</span><div class="tt" id="selTitle">Noch kein Termin gewählt</div><div class="hint" id="selSub">Tippe oben auf einen markierten Tag.</div></div>
@@ -563,22 +564,29 @@ window.addEventListener('scroll',function(){var h=document.documentElement;pr.st
 document.querySelectorAll('.card,.offer,.box').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});})();
 
 (function(){
-var $=function(i){return document.getElementById(i)};var MN=['','Januar','Februar'];
-var COURSE={1:[16,30],2:[13,27]};var DEFS=[[1,'Januar 2027',31,4],[2,'Februar 2027',28,0]];var sel='';
+var $=function(i){return document.getElementById(i)};
+var MN=['','Januar','Februar','März','April','Mai','Juni','Juli'];
+var DEFS=[[3,31,0],[4,30,3],[5,31,5],[6,30,1],[7,31,3]];
+var COURSE={3:[4,5,6],4:[1,2,3],5:[6,7,8],6:[3,4,5],7:[1,2,3]};
+var DAYN=['Donnerstag','Freitag','Samstag'],TIMES=['17.00 bis 21.00 Uhr','17.00 bis 21.00 Uhr','7.30 bis 11.30 Uhr'];
+var sel=0;
 function build(){var host=$('months');host.innerHTML='';
- DEFS.forEach(function(d){var mo=document.createElement('div');mo.className='month';
-  mo.innerHTML='<h3>'+d[1]+'</h3><div class="dow"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>';
+ DEFS.forEach(function(d){var m=d[0],mo=document.createElement('div');mo.className='month';
+  mo.innerHTML='<h3>'+MN[m]+' 2027</h3><div class="dow"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>';
   var g=document.createElement('div');g.className='days';
-  for(var i=0;i<d[3];i++)g.appendChild(document.createElement('div'));
-  for(var n=1;n<=d[2];n++){
-   if(COURSE[d[0]].indexOf(n)>=0){var b=document.createElement('button');b.type='button';b.className='day';b.textContent=n;var key='2027-'+d[0]+'-'+n;
-    b.setAttribute('aria-label','Kursstart am '+n+'. '+MN[d[0]]+' 2027');b.setAttribute('aria-pressed',sel===key?'true':'false');
-    b.addEventListener('click',(function(k){return function(){sel=k;render()}})(key));g.appendChild(b);}
+  for(var i=0;i<d[2];i++)g.appendChild(document.createElement('div'));
+  for(var n=1;n<=d[1];n++){
+   if(COURSE[m].indexOf(n)>=0){var b=document.createElement('button');b.type='button';b.className='day';b.textContent=n;
+    b.setAttribute('aria-label','Motorradgrundkurs im '+MN[m]+' 2027, Tag '+n);b.setAttribute('aria-pressed',sel===m?'true':'false');
+    b.addEventListener('click',(function(k){return function(){sel=k;render()}})(m));g.appendChild(b);}
    else{var x=document.createElement('div');x.className='day';x.textContent=n;g.appendChild(x)}}
   mo.appendChild(g);host.appendChild(mo)})}
 function render(){build();var pay=$('pay'),wa='Hallo Peter, ich interessiere mich für den Motorradgrundkurs. Welche Termine gibt es?';
- if(sel){var p=sel.split('-');$('selTitle').textContent='Samstag, '+p[2]+'. '+MN[+p[1]]+' '+p[0];$('selSub').textContent='Motorradgrundkurs · Kategorie A / A1 / A35kW · CHF 540';$('payLabel').textContent='Mit TWINT bezahlen · CHF 540';pay.className='pay on';wa='Hallo Peter, ich möchte mich für den Motorradgrundkurs am '+p[2]+'. '+MN[+p[1]]+' '+p[0]+' anmelden.'}
- else{$('selTitle').textContent='Noch kein Termin gewählt';$('selSub').textContent='Tippe oben auf einen markierten Tag.';$('payLabel').textContent='Mit TWINT bezahlen';pay.className='pay'}
+ if(sel){var c=COURSE[sel];$('selTitle').textContent=c[0]+'.–'+c[2]+'. '+MN[sel]+' 2027';
+  $('selSub').innerHTML=c.map(function(d,i){return DAYN[i]+' '+d+'. '+MN[sel]+', '+TIMES[i]}).join('<br>')+'<br>3 × 4 Stunden · Kategorie A / A1 / A35kW · CHF 540';
+  $('payLabel').textContent='Mit TWINT bezahlen · CHF 540';pay.className='pay on';
+  wa='Hallo Peter, ich möchte mich für den Motorradgrundkurs vom '+c[0]+'. bis '+c[2]+'. '+MN[sel]+' 2027 anmelden.'}
+ else{$('selTitle').textContent='Noch kein Termin gewählt';$('selSub').textContent='Tippe oben auf einen markierten Tag. Jeder Kurs hat drei Tage.';$('payLabel').textContent='Mit TWINT bezahlen';pay.className='pay'}
  $('waCourse').href='https://wa.me/41786594545?text='+encodeURIComponent(wa)}
 render();})();
 
