@@ -329,6 +329,15 @@ dialog h2{font-size:34px;margin-bottom:14px;background:none;color:var(--ink)}dia
 @media(max-width:560px){.rcar{width:84px!important;height:63px!important;margin:-31px 0 0 -42px!important}}
 .tile.hotp .fg{object-fit:cover;inset:0;height:78%}.tile .badgei{position:absolute;top:12px;right:12px;width:46px!important;height:46px;margin:0!important;max-width:none;padding:8px;border-radius:50%;background:linear-gradient(135deg,#ebb890,#d49970);color:#0a0d10!important;stroke:#0a0d10;filter:none!important;z-index:2}
 button.day[aria-pressed="true"]{box-shadow:0 0 0 2px var(--sun) inset}
+.stepsbar{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:500 17px var(--head);color:var(--ink2)}
+.stepsbar span{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:99px;border:1.5px solid var(--line)}
+.stepsbar b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#232a30;color:var(--ink2);font-size:15px}
+.stepsbar i{flex:1;max-width:60px;height:2px;background:repeating-linear-gradient(90deg,var(--sun) 0 6px,transparent 6px 12px);opacity:.6}
+.stepsbar .on{border-color:var(--sun);color:var(--ink)}.stepsbar .on b{background:var(--sun);color:#0a0d10}
+.stepsbar .done{border-color:var(--sun);color:var(--sun)}.stepsbar .done b{background:var(--sun);color:#0a0d10}
+.stepsbar .done b::after{content:"";}
+.pay.on{animation:vkuCol 3s ease-in-out infinite,payNudge 1.6s ease-in-out 3}
+@keyframes payNudge{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 </style>
 </head>
 <body>
@@ -458,12 +467,13 @@ button.day[aria-pressed="true"]{box-shadow:0 0 0 2px var(--sun) inset}
     <h2 class="fade">Dein Starttermin auf zwei Rädern</h2>
     <p class="lead fade">Motorradgrundkurs für CHF 540, Kategorie A, A1 und A35kW. Jeden Monat in der ersten Woche: Donnerstagabend und Freitagabend von 17 bis 21 Uhr, Samstagmorgen von 7.30 bis 11.30 Uhr. Tippe auf einen markierten Tag und bezahl direkt per TWINT.</p>
     <div class="months fade" id="months"></div>
-    <div class="selbox fade">
+    <div class="stepsbar fade"><span class="on" id="sb1"><b>1</b>Termin wählen</span><i></i><span id="sb2"><b>2</b>Direkt bezahlen</span></div>
+    <div class="selbox fade" id="selbox">
       <div><span class="lab" style="color:var(--ink2)">Dein gewählter Termin</span><div class="tt" id="selTitle">Noch kein Termin gewählt</div><div class="hint" id="selSub">Tippe oben auf einen markierten Tag.</div></div>
       <div class="selcol">
         <a class="pay" id="pay" href="#kalender"><img src="../img/twint.png" alt="TWINT"><span id="payLabel">Mit TWINT bezahlen</span></a>
         <a class="btn ghost" id="waCourse" style="justify-content:center" href="https://wa.me/41786594545" target="_blank" rel="noopener">Lieber per WhatsApp anfragen</a>
-        <div class="hint">Der TWINT-Zahlungslink wird noch verbunden, das hier ist die Vorschau.</div>
+        <div class="hint">Nach der Wahl geht es direkt weiter zum Bezahlen. Bis Peters TWINT-Link verbunden ist, schickt er ihn dir per WhatsApp.</div>
       </div>
     </div>
   </div>
@@ -569,6 +579,7 @@ var MN=['','Januar','Februar','März','April','Mai','Juni','Juli'];
 var DEFS=[[3,31,0],[4,30,3],[5,31,5],[6,30,1],[7,31,3]];
 var COURSE={3:[4,5,6],4:[1,2,3],5:[13,14,15],6:[3,4,5],7:[1,2,3]};
 var DAYN=['Donnerstag','Freitag','Samstag'],TIMES=['17.00 bis 21.00 Uhr','17.00 bis 21.00 Uhr','7.30 bis 11.30 Uhr'];
+var PAY_MOTORRAD='';/* Hier später Peters Payrexx-TWINT-Zahlungslink einfügen */
 var sel=0;
 function build(){var host=$('months');host.innerHTML='';
  DEFS.forEach(function(d){var m=d[0],mo=document.createElement('div');mo.className='month';
@@ -578,15 +589,15 @@ function build(){var host=$('months');host.innerHTML='';
   for(var n=1;n<=d[1];n++){
    if(COURSE[m].indexOf(n)>=0){var b=document.createElement('button');b.type='button';b.className='day';b.textContent=n;
     b.setAttribute('aria-label','Motorradgrundkurs im '+MN[m]+' 2027, Tag '+n);b.setAttribute('aria-pressed',sel===m?'true':'false');
-    b.addEventListener('click',(function(k){return function(){sel=k;render()}})(m));g.appendChild(b);}
+    b.addEventListener('click',(function(k){return function(){sel=k;render();var sb=$('selbox');if(sb&&sb.scrollIntoView)setTimeout(function(){sb.scrollIntoView({behavior:'smooth',block:'center'})},120)}})(m));g.appendChild(b);}
    else{var x=document.createElement('div');x.className='day';x.textContent=n;g.appendChild(x)}}
   mo.appendChild(g);host.appendChild(mo)})}
 function render(){build();var pay=$('pay'),wa='Hallo Peter, ich interessiere mich für den Motorradgrundkurs. Welche Termine gibt es?';
  if(sel){var c=COURSE[sel];$('selTitle').textContent=c[0]+'.–'+c[2]+'. '+MN[sel]+' 2027';
   $('selSub').innerHTML=c.map(function(d,i){return DAYN[i]+' '+d+'. '+MN[sel]+', '+TIMES[i]}).join('<br>')+'<br>3 × 4 Stunden · Kategorie A / A1 / A35kW · CHF 540';
-  $('payLabel').textContent='Mit TWINT bezahlen · CHF 540';pay.className='pay on';
+  $('payLabel').textContent='Jetzt mit TWINT bezahlen · CHF 540';pay.className='pay on';$('sb1').className='done';$('sb2').className='on';if(PAY_MOTORRAD){pay.href=PAY_MOTORRAD;pay.target='_blank';pay.rel='noopener'}else{pay.href='https://wa.me/41786594545?text='+encodeURIComponent('Hallo Peter, ich habe den Motorradgrundkurs vom '+c[0]+'. bis '+c[2]+'. '+MN[sel]+' 2027 gewählt. Bitte schick mir den TWINT-Zahlungslink.');pay.target='_blank';pay.rel='noopener'}
   wa='Hallo Peter, ich möchte mich für den Motorradgrundkurs vom '+c[0]+'. bis '+c[2]+'. '+MN[sel]+' 2027 anmelden.'}
- else{$('selTitle').textContent='Noch kein Termin gewählt';$('selSub').textContent='Tippe oben auf einen markierten Tag. Jeder Kurs hat drei Tage.';$('payLabel').textContent='Mit TWINT bezahlen';pay.className='pay'}
+ else{$('sb1').className='on';$('sb2').className='';pay.removeAttribute('href');$('selTitle').textContent='Noch kein Termin gewählt';$('selSub').textContent='Tippe oben auf einen markierten Tag. Jeder Kurs hat drei Tage.';$('payLabel').textContent='Mit TWINT bezahlen';pay.className='pay'}
  $('waCourse').href='https://wa.me/41786594545?text='+encodeURIComponent(wa)}
 render();})();
 
