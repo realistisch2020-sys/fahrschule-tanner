@@ -65,7 +65,7 @@ header .btn{padding:10px 20px;font-size:16px}
 .card.hot{background:var(--coral);color:#fff;border:0;transform:rotate(-1.2deg);box-shadow:0 26px 50px -24px rgba(255,90,54,.9)}
 .card.hot p{color:#fff}.card.hot .tag{background:#fff;color:var(--coral)}.card.hot .big s{color:#fff}
 .card.must{background:var(--pine);color:#fff;border:0}.card.must p{color:#cfe0da}.card.must .tag{background:var(--sun);color:var(--ink)}
-.resv{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--sun);background:rgba(212,153,112,.12);color:#fff;font-size:15px;line-height:1.45}.resv svg{flex:none;width:26px;height:26px;margin-top:1px;color:var(--sun)}.resv strong{color:var(--sun)}.resv.big{max-width:46em;margin:0 0 22px}
+.day.full{opacity:.35;text-decoration:line-through;cursor:not-allowed;background:transparent!important;box-shadow:none!important}.resv{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--sun);background:rgba(212,153,112,.12);color:#fff;font-size:15px;line-height:1.45}.resv svg{flex:none;width:26px;height:26px;margin-top:1px;color:var(--sun)}.resv strong{color:var(--sun)}.resv.big{max-width:46em;margin:0 0 22px}
 .note{margin-top:22px;color:var(--ink2);font-size:15px;max-width:48em}
 /* Angebote */
 .band{background:var(--pine);color:#fff;border-radius:var(--r) var(--r) 0 0}
@@ -472,7 +472,7 @@ a.rbtn[href^="tel:"]{background:#25D366;border-color:#25D366}a.rbtn[href^="tel:"
     <span class="eyebrow">Motorrad-Kalender</span>
     <h2 class="fade">Dein Starttermin auf zwei Rädern</h2>
     <p class="lead fade">Motorradgrundkurs für CHF 540, Kategorie A, A1 und A35kW. Jeden Monat in der ersten Woche: Donnerstagabend und Freitagabend von 17 bis 21 Uhr, Samstagmorgen von 7.30 bis 11.30 Uhr. Tippe auf einen markierten Tag und bezahl direkt per TWINT.</p>
-    <div class="resv big fade" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><strong>Wichtig:</strong> Dein Termin ist erst reserviert, wenn du den Betrag bezahlt hast. Nur Auswählen reicht nicht.</div></div><div class="months fade" id="months"></div>
+    <div class="resv big fade" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><strong>Wichtig:</strong> Dein Termin ist erst reserviert, wenn du den Betrag bezahlt hast. Nur Auswählen reicht nicht. Pro Kurs gibt es höchstens 5 Plätze. Ist ein Kurs voll, kannst du ihn nicht mehr wählen.</div></div><div class="months fade" id="months"></div>
     <div class="stepsbar fade"><span class="on" id="sb1"><b>1</b>Termin wählen</span><i></i><span id="sb2"><b>2</b>Direkt bezahlen</span></div>
     <div class="selbox fade" id="selbox">
       <div><span class="lab" style="color:var(--ink2)">Dein gewählter Termin</span><div class="tt" id="selTitle">Noch kein Termin gewählt</div><div class="hint" id="selSub">Tippe oben auf einen markierten Tag.</div></div>
@@ -586,6 +586,9 @@ var DEFS=[[3,31,0],[4,30,3],[5,31,5],[6,30,1],[7,31,3]];
 var COURSE={3:[4,5,6],4:[1,2,3],5:[13,14,15],6:[3,4,5],7:[1,2,3]};
 var DAYN=['Donnerstag','Freitag','Samstag'],TIMES=['17.00 bis 21.00 Uhr','17.00 bis 21.00 Uhr','7.30 bis 11.30 Uhr'];
 var PAY_MOTORRAD='';/* Hier später Peters Payrexx-TWINT-Zahlungslink einfügen */
+var MAXP=5;/* Höchstens 5 Teilnehmer pro Kurs */
+var BELEGT={3:0,4:0,5:0,6:0,7:0};/* Peter: bei jeder bezahlten Anmeldung die Zahl des Monats um 1 erhöhen. Bei 5 ist der Kurs ausgebucht. */
+function frei(m){return Math.max(0,MAXP-(BELEGT[m]||0))}
 var sel=0;
 function build(){var host=$('months');host.innerHTML='';
  DEFS.forEach(function(d){var m=d[0],mo=document.createElement('div');mo.className='month';
@@ -593,17 +596,18 @@ function build(){var host=$('months');host.innerHTML='';
   var g=document.createElement('div');g.className='days';
   for(var i=0;i<d[2];i++)g.appendChild(document.createElement('div'));
   for(var n=1;n<=d[1];n++){
-   if(COURSE[m].indexOf(n)>=0){var b=document.createElement('button');b.type='button';b.className='day';b.textContent=n;
+   if(COURSE[m].indexOf(n)>=0){var b=document.createElement('button');b.type='button';b.className='day'+(frei(m)<1?' full':'');b.textContent=n;if(frei(m)<1){b.disabled=true;b.title='Ausgebucht'}
     b.setAttribute('aria-label','Motorradgrundkurs im '+MN[m]+' 2027, Tag '+n);b.setAttribute('aria-pressed',sel===m?'true':'false');
     b.addEventListener('click',(function(k){return function(){sel=k;render();var sb=$('selbox');if(sb&&sb.scrollIntoView)setTimeout(function(){sb.scrollIntoView({behavior:'smooth',block:'center'})},120)}})(m));g.appendChild(b);}
    else{var x=document.createElement('div');x.className='day';x.textContent=n;g.appendChild(x)}}
   mo.appendChild(g);host.appendChild(mo)})}
 function render(){build();var pay=$('pay'),wa='Hallo Peter, ich interessiere mich für den Motorradgrundkurs. Welche Termine gibt es?';
+ if(sel&&frei(sel)<1)sel=0;
  if(sel){var c=COURSE[sel];$('selTitle').textContent=c[0]+'.–'+c[2]+'. '+MN[sel]+' 2027';
-  $('selSub').innerHTML=c.map(function(d,i){return DAYN[i]+' '+d+'. '+MN[sel]+', '+TIMES[i]}).join('<br>')+'<br>3 × 4 Stunden · Kategorie A / A1 / A35kW · CHF 540';
+  $('selSub').innerHTML=c.map(function(d,i){return DAYN[i]+' '+d+'. '+MN[sel]+', '+TIMES[i]}).join('<br>')+'<br>3 × 4 Stunden · Kategorie A / A1 / A35kW · CHF 540<br><strong>'+(frei(sel)===1?'Nur noch 1 Platz frei':'Noch '+frei(sel)+' von '+MAXP+' Plätzen frei')+'</strong>';
   $('payLabel').textContent='Jetzt mit TWINT bezahlen · CHF 540';pay.className='pay on';$('sb1').className='done';$('sb2').className='on';if(PAY_MOTORRAD){pay.href=PAY_MOTORRAD;pay.target='_blank';pay.rel='noopener'}else{pay.href='https://wa.me/41786594545?text='+encodeURIComponent('Hallo Peter, ich habe den Motorradgrundkurs vom '+c[0]+'. bis '+c[2]+'. '+MN[sel]+' 2027 gewählt. Bitte schick mir den TWINT-Zahlungslink.');pay.target='_blank';pay.rel='noopener'}
   wa='Hallo Peter, ich möchte mich für den Motorradgrundkurs vom '+c[0]+'. bis '+c[2]+'. '+MN[sel]+' 2027 anmelden.'}
- else{$('sb1').className='on';$('sb2').className='';pay.removeAttribute('href');$('selTitle').textContent='Noch kein Termin gewählt';$('selSub').textContent='Tippe oben auf einen markierten Tag. Jeder Kurs hat drei Tage.';$('payLabel').textContent='Mit TWINT bezahlen';pay.className='pay'}
+ else{$('sb1').className='on';$('sb2').className='';pay.removeAttribute('href');$('selTitle').textContent='Noch kein Termin gewählt';$('selSub').textContent='Tippe oben auf einen markierten Tag. Jeder Kurs hat drei Tage und höchstens 5 Teilnehmer.';$('payLabel').textContent='Mit TWINT bezahlen';pay.className='pay'}
  $('waCourse').href='https://wa.me/41786594545?text='+encodeURIComponent(wa)}
 render();})();
 
