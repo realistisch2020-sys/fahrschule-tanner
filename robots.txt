@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /alt/
+Disallow: /sicherung/
+Sitemap: https://tannerdrive.ch/sitemap.xml
