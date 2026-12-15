@@ -523,6 +523,7 @@ a.rbtn[href^="tel:"]{background:#25D366;border-color:#25D366}a.rbtn[href^="tel:"
       <div><span class="lab">Angebot</span><div class="pills" id="offers"></div></div>
       <div id="firstBox" hidden><span class="lab">Erste Buchung bei uns? * (zuerst wählen, sonst geht es nicht weiter)</span><div class="pills" id="first"></div><p class="hint" id="firstNote"></p></div>
       <div class="cols"><div><label for="n">Name *</label><input id="n" autocomplete="name"></div><div><label for="t">Handynummer</label><input id="t" type="tel" autocomplete="tel"></div></div>
+      <div><label for="e">E-Mail (für die Quittung)</label><input id="e" type="email" autocomplete="email"></div>
       <div class="cols"><div><label for="d">Wunschtermin</label><input id="d" placeholder="z. B. Dienstag nach 17 Uhr"></div><div><span class="lab">Tageszeit *</span><div class="pills" id="time"></div></div></div>
       <div><label for="m">Nachricht</label><textarea id="m" rows="3"></textarea></div>
       <div class="err" id="err" role="alert"></div>
@@ -607,7 +608,7 @@ document.getElementById('send').onclick=function(){
  if(/^VKU/.test(st.offer)){window.open('vku-checkpoint/?fahrschule=tanner#anmeldung','_blank');return}
  var PAY={'Einzelfahrlektion':['2598a882','896a75fa'],'5er-Abo':['ad0c5421','8bad9f24'],'10er-Abo':['5694371d','dbd664d8']};/* [ohne Versicherung, mit Versicherung (erste Buchung)] */
  var pk=Object.keys(PAY).filter(function(k){return st.offer.indexOf(k)===0})[0];
- if(pk){var link=PX+PAY[pk][st.first.indexOf('Ja')===0?1:0];var np=n.split(/\s+/);link+='&contact_forename='+encodeURIComponent(np.shift())+(np.length?'&contact_surname='+encodeURIComponent(np.join(' ')):'')+(tel?'&contact_phone='+encodeURIComponent(tel):'');
+ if(pk){var link=PX+PAY[pk][st.first.indexOf('Ja')===0?1:0];var np=n.split(/\s+/);link+='&contact_forename='+encodeURIComponent(np.shift())+(np.length?'&contact_surname='+encodeURIComponent(np.join(' ')):'')+(tel?'&contact_phone='+encodeURIComponent(tel):'');var em=document.getElementById('e').value.trim();if(em)link+='&contact_email='+encodeURIComponent(em);
   var nb=document.getElementById('nextBox');nb.hidden=false;
   nb.innerHTML='<div><strong>Die Zahlungsseite hat sich in einem neuen Tab geöffnet.</strong> Tippe dort bei den Zahlungsarten auf TWINT. Nach der Zahlung meldet sich Peter wegen deines Termins. <a class="btn" style="margin-top:10px" href="'+link+'" target="_blank" rel="noopener">Zahlungsseite nochmals öffnen ↗</a> <a class="btn ghost" style="margin-top:10px" href="https://wa.me/41786594545?text='+encodeURIComponent(t.join('\n'))+'" target="_blank" rel="noopener">Wunschtermin per WhatsApp an Peter</a></div>';
   window.open(link,'_blank');return}
